@@ -1,0 +1,65 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as TextFieldStories from "./TextField.stories";
+
+<Meta of={TextFieldStories} />
+
+# TextField
+
+Однорядкове поле форми з видимим підписом, наприклад «Електронна пошта» в контактній формі.
+
+## Параметри
+
+- `label` — підпис над полем. Обов’язковий.
+- `defaultValue` або `value` з `onChange` — значення поля.
+- `error` — стан помилки. За замовчуванням `false`.
+- `errorMessage` — текст під полем у стані помилки. За замовчуванням «Перевірте це поле.»
+- `disabled` — вимкнене поле. За замовчуванням `false`.
+- `type` — за замовчуванням `text`. Для пошти передайте `email`.
+- Інші атрибути звичайного поля (`name`, `autoComplete`, `required` тощо). `className`, `style` і `size` не приймаються.
+
+## Стани
+
+- **default**: `bg-surface`, `border-ink-muted`.
+- **hover**: `border-ink`. У стані помилки межа лишається `danger`.
+- **focus**: контур `ink` з відступом від поля.
+- **заповнене**: введений текст `ink`. Підказка `placeholder`, якщо вона є, — `ink-muted`.
+- **помилка**: `border-danger`, під полем текст `text-danger`. Поле отримує `aria-invalid`,
+  а повідомлення зв’язане з ним через `aria-describedby`.
+- **disabled**: пунктирна межа `ink-muted`, без заливки, текст і підпис `ink-muted`.
+  До поля не можна дійти клавішею Tab, його значення не надсилається з формою. Помилка не показується.
+
+## Токени
+
+- Кольори: `surface`, `ink`, `ink-muted`, `danger`.
+- Радіус: `rounded-control`.
+- Текст: `font-body`, `text-body` (підпис і значення), `text-caption` (помилка).
+- Відступи: `px-6`, `py-3`, `gap-2`.
+
+## Коли використовувати
+
+- Так: для короткого тексту в один рядок: ім’я, пошта, тема.
+- Ні: для довгого повідомлення — тут потрібне багаторядкове поле, якого в системі ще немає.
+- Ні: без підпису. `placeholder` не заміняє `label`.
+
+## Як брати в код
+
+```tsx
+import { TextField } from "@/components/TextField";
+
+<TextField
+  label="Електронна пошта"
+  type="email"
+  name="email"
+  autoComplete="email"
+  error={hasError}
+  errorMessage="Введіть коректну електронну адресу"
+/>
+```
+
+Поле не перевіряє значення само: коли показувати помилку, вирішує форма.
+
+## Спробувати
+
+<Canvas of={TextFieldStories.Playground} />
+
+<Controls of={TextFieldStories.Playground} />
