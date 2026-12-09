@@ -23,7 +23,7 @@ Storybook показує токени й компоненти дизайн-си�
 - Межа поля форми й кнопки без заливки: `ink-muted` (контраст не менше 3:1), не `line`.
 - Радіуси: `rounded-control` (кнопки, поля), `rounded-card` (картки).
 - Шрифти: `font-display` (Playfair Display), `font-body` (Manrope). Підключення: `app/fonts.ts`.
-- Розміри тексту: `text-caption` (мітки, слоган), `text-body` (меню, кнопки, основний текст), `text-lead` (вступний абзац), `text-heading` (курсивний підзаголовок), `text-display` (головний заголовок). `text-heading` і `text-display` набираються з `font-display`, решта з `font-body`. До `text-heading` додавай клас `italic`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
+- Розміри тексту: `text-caption` (мітки, слоган), `text-body` (меню, кнопки, основний текст), `text-lead` (вступний абзац), `text-heading` (курсивний підзаголовок), `text-title` (головний заголовок на вузькому екрані), `text-display` (головний заголовок). `text-heading`, `text-title` і `text-display` набираються з `font-display`, решта з `font-body`. До `text-heading` додавай клас `italic`. Висота рядка, трекінг і жирність задані парами в `@theme` (`--text-*--line-height`, `--text-*--letter-spacing`, `--text-*--font-weight`).
 - Логотип: окремий розмір `text-logo` з `font-display`, тільки для логотипа.
 - Пропорції картинок: `aspect-portrait` (портрет), `aspect-cover` (обкладинка роботи).
 - Відступи: тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах (`p-2`, `gap-4`).

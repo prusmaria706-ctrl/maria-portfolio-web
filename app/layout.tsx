@@ -3,7 +3,7 @@ import { manrope, playfair } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Прус Марія — UX/UI Designer",
+  title: "Марія Прус — UX/UI Designer",
   description:
     "Проєктую лендинги та вебсайти для малого бізнесу, щоб відвідувачі швидко розуміли пропозицію і залишали заявку чи запис.",
 };

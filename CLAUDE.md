@@ -20,7 +20,7 @@
 
 - Кольори: `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`.
 - Шрифти: `font-display` (Playfair Display), `font-body` (Manrope). Підключення: `app/fonts.ts`.
-- Розміри тексту (з висотою рядка): `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display`.
+- Розміри тексту (з висотою рядка): `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-title`, `text-display`.
 - Логотип: окремий розмір `text-logo` (36 px), тільки для логотипа.
 - Радіуси: `rounded-control`, `rounded-card`.
 - Пропорції зображень: `aspect-portrait`, `aspect-cover`.
@@ -30,7 +30,8 @@
 
 Лежать у `components/`, кожен з історією та сторінкою Docs у Storybook. Перед використанням читай його Docs.
 
-- `Button` (`components/Button.tsx`): кнопка дії, варіанти `primary` і `secondary`. Вимкнення через `disabled` з поясненням `disabledReason`. Для переходів між сторінками не використовуй, це посилання.
+- `Button` (`components/Button.tsx`): кнопка дії, варіанти `primary` і `secondary`. Вимкнення через `disabled` з поясненням `disabledReason`. Для переходів не використовуй, це `LinkButton`.
+- `LinkButton` (`components/LinkButton.tsx`): посилання у вигляді кнопки зі стрілкою, з `href` і варіантами `primary` та `secondary`. Для дій на місці не використовуй, це `Button`.
 - `TextField` (`components/TextField.tsx`): однорядкове поле з обов’язковим видимим підписом `label`. Помилка через `error` і `errorMessage`, коли її показувати, вирішує форма. Багаторядкового тексту не підтримує.
 - `ProjectCard` (`components/ProjectCard.tsx`): картка роботи з `title`, `cover` (імпорт з `assets/`) і `href`. Клікабельна вся картка, тому інших кнопок чи посилань усередину не додавай. Файли `assets/cover-placeholder-*` — тимчасові заглушки.
 - `Navigation` (`components/Navigation.tsx`): головне меню з поточним пунктом `active`; на вузькому екрані відкривається кнопкою. Назви й адреси пунктів задані в `navigationItems`, змінюй лише там. Логотипа й кнопки «Написати» в ньому немає.

@@ -36,6 +36,11 @@
   --text-heading--letter-spacing: 0em;
   --text-heading--font-weight: 400;
 
+  --text-title: 3.375rem; /* 54px, головний заголовок на вузькому екрані */
+  --text-title--line-height: 4.5rem; /* 72px */
+  --text-title--letter-spacing: 0em;
+  --text-title--font-weight: 600;
+
   --text-display: 4.5rem; /* 72px */
   --text-display--line-height: 6rem; /* 96px */
   --text-display--letter-spacing: 0em;

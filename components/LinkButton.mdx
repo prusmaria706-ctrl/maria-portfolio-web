@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as LinkButtonStories from "./LinkButton.stories";
+
+<Meta of={LinkButtonStories} />
+
+# LinkButton
+
+Посилання, яке виглядає як кнопка, зі стрілкою після напису. Веде на іншу сторінку або до секції.
+
+## Параметри
+
+- `children` — напис. Обов’язковий.
+- `href` — адреса або якір. Обов’язковий.
+- `variant` — `primary` (за замовчуванням) або `secondary`.
+- Інші атрибути посилання. `className` і `style` не приймаються.
+
+## Варіанти і стани
+
+Вигляд спільний із `Button` (файл `buttonStyles.ts`).
+
+- **default**: primary — `bg-ink`, `text-canvas`; secondary — `border-ink-muted`, `text-ink`.
+- **hover**: primary — `bg-accent`, `text-ink`; secondary — `bg-surface`, `border-ink`.
+- **focus** (з клавіатури): контур `ink`.
+- Вимкненого стану немає: якщо переходити нікуди, посилання не показуйте.
+
+## Токени
+
+- Кольори: `ink`, `ink-muted`, `canvas`, `accent`, `surface`.
+- Радіус: `rounded-control`.
+- Текст: `font-body`, `text-body`.
+- Відступи: `px-8`, `py-4`, `gap-3`.
+
+## Коли використовувати
+
+- Так: для помітного переходу, наприклад «Дивитись роботи».
+- Ні: для дії на місці (надіслати форму, відкрити вікно) — це `Button`.
+- Ні: для посилань усередині тексту.
+
+## Як брати в код
+
+```tsx
+import { LinkButton } from "@/components/LinkButton";
+
+<LinkButton href="/#contacts" variant="secondary">Зв&apos;язатися</LinkButton>
+```
+
+## Спробувати
+
+<Canvas of={LinkButtonStories.Playground} />
+
+<Controls of={LinkButtonStories.Playground} />

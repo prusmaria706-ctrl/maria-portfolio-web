@@ -1,16 +1,15 @@
 "use client";
 
 import { useId, type ComponentPropsWithoutRef } from "react";
+import { buttonBase, buttonVariants } from "./buttonStyles";
 
 const variants = {
   primary: {
-    enabled:
-      "cursor-pointer border-ink bg-ink text-canvas hover:bg-accent hover:text-ink",
+    enabled: buttonVariants.primary,
     disabled: "cursor-not-allowed border-ink-muted bg-ink-muted text-canvas",
   },
   secondary: {
-    enabled:
-      "cursor-pointer border-ink-muted bg-transparent text-ink hover:border-ink hover:bg-surface",
+    enabled: buttonVariants.secondary,
     disabled:
       "cursor-not-allowed border-dashed border-ink-muted bg-transparent text-ink-muted",
   },
@@ -65,7 +64,7 @@ export function Button({
           }
           onClick?.(event);
         }}
-        className={`rounded-control border px-8 py-4 text-center font-body text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${variants[variant][state]}`}
+        className={`${buttonBase} ${variants[variant][state]}`}
       >
         {children}
       </button>
