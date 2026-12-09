@@ -6,7 +6,18 @@
 
 - Next.js (App Router)
 - TypeScript
-- Tailwind
+- Tailwind v4
+
+## Запуск
+
+Потрібен Node.js 20.9 або новіший. Команди виконуй у корені проєкту. Перший раз: `npm install`.
+
+- Сайт: `npm run dev`, адреса http://localhost:3000.
+- Storybook: `npm run storybook`, адреса http://localhost:6006.
+- Перевірка перед комітом: `npm run lint` і `npm run build`.
+- Збірка Storybook: `npm run build-storybook`.
+
+Після зміни `@theme` перезапусти `npm run dev`, якщо нові класи не з’явилися.
 
 ## Робота з Git
 
@@ -16,12 +27,12 @@
 
 ## Токени
 
-Значення живуть лише в блоці `@theme` у `app/globals.css`. Тут тільки назви.
+Значення живуть лише в блоці `@theme` у `app/globals.css` (шрифти — в сусідньому `@theme inline`). Тут тільки назви. Показані в Storybook на сторінці `Foundations/Tokens` (`stories/Tokens.mdx`).
 
 - Кольори: `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`.
 - Шрифти: `font-display` (Playfair Display), `font-body` (Manrope). Підключення: `app/fonts.ts`.
-- Розміри тексту (з висотою рядка): `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-title`, `text-display`.
-- Логотип: окремий розмір `text-logo` (36 px), тільки для логотипа.
+- Розміри тексту (з висотою рядка): `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-title`, `text-display`. До `text-heading` додавай `italic`; `text-title` — головний заголовок на вузькому екрані.
+- Логотип: окремий розмір `text-logo`, тільки для логотипа.
 - Радіуси: `rounded-control`, `rounded-card`.
 - Пропорції зображень: `aspect-portrait`, `aspect-cover`.
 - Відступи: рівно п’ять кроків — 8, 12, 16, 24 і 32 px (у класах `2`, `3`, `4`, `6`, `8`, наприклад `p-2`, `gap-6`). `0` лише для скидання.
@@ -30,11 +41,19 @@
 
 Лежать у `components/`, кожен з історією та сторінкою Docs у Storybook. Перед використанням читай його Docs.
 
-- `Button` (`components/Button.tsx`): кнопка дії, варіанти `primary` і `secondary`. Вимкнення через `disabled` з поясненням `disabledReason`. Для переходів не використовуй, це `LinkButton`.
-- `LinkButton` (`components/LinkButton.tsx`): посилання у вигляді кнопки зі стрілкою, з `href` і варіантами `primary` та `secondary`. Для дій на місці не використовуй, це `Button`.
+- `Button` (`components/Button.tsx`): кнопка дії, варіанти `primary` і `secondary`. Вимкнення через `disabled` з поясненням `disabledReason`. Коли брати, див. нижче.
+- `LinkButton` (`components/LinkButton.tsx`): посилання у вигляді кнопки зі стрілкою, з `href` і варіантами `primary` та `secondary`.
 - `TextField` (`components/TextField.tsx`): однорядкове поле з обов’язковим видимим підписом `label`. Помилка через `error` і `errorMessage`, коли її показувати, вирішує форма. Багаторядкового тексту не підтримує.
 - `ProjectCard` (`components/ProjectCard.tsx`): картка роботи з `title`, `cover` (імпорт з `assets/`) і `href`. Клікабельна вся картка, тому інших кнопок чи посилань усередину не додавай. Файли `assets/cover-placeholder-*` — тимчасові заглушки.
 - `Navigation` (`components/Navigation.tsx`): головне меню з поточним пунктом `active`; на вузькому екрані відкривається кнопкою. Назви й адреси пунктів задані в `navigationItems`, змінюй лише там. Логотипа й кнопки «Написати» в ньому немає.
+
+Спільний вигляд `Button` і `LinkButton` задано в `components/buttonStyles.ts`, змінюй його там.
+
+## Button чи LinkButton
+
+- `Button`: щось відбувається на місці — надіслати форму, відкрити вікно.
+- `LinkButton`: відвідувач кудись переходить — на іншу сторінку чи до секції (`/#projects`).
+- `LinkButton` не має вимкненого стану: якщо переходити нікуди, не показуй його.
 
 ## Правила
 
