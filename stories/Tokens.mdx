@@ -1,0 +1,90 @@
+import {
+  ColorItem,
+  ColorPalette,
+  Meta,
+  Typeset,
+  Unstyled,
+} from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення беруться зі змінних блоку `@theme` у `app/globals.css`. На цій сторінці тільки назви.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="Фон сторінки" colors={{ canvas: "var(--color-canvas)" }} />
+  <ColorItem title="surface" subtitle="Картки й поля" colors={{ surface: "var(--color-surface)" }} />
+  <ColorItem title="line" subtitle="Декоративні лінії й рамки карток" colors={{ line: "var(--color-line)" }} />
+  <ColorItem title="accent" subtitle="Акцент" colors={{ accent: "var(--color-accent)" }} />
+  <ColorItem title="ink" subtitle="Основний текст, темна кнопка" colors={{ ink: "var(--color-ink)" }} />
+  <ColorItem title="ink-muted" subtitle="Другорядний текст, межа поля" colors={{ "ink-muted": "var(--color-ink-muted)" }} />
+  <ColorItem title="danger" subtitle="Помилка" colors={{ danger: "var(--color-danger)" }} />
+</ColorPalette>
+
+## Шкала шрифтів
+
+### font-display
+
+<Typeset
+  fontFamily="var(--font-display)"
+  fontSizes={["var(--text-display)", "var(--text-heading)", "var(--text-logo)"]}
+  sampleText="Дизайн Є ґ ї Aa"
+/>
+
+### font-body
+
+<Typeset
+  fontFamily="var(--font-body)"
+  fontSizes={["var(--text-lead)", "var(--text-body)", "var(--text-caption)"]}
+  sampleText="Сайти для бізнесу Є ґ ї"
+/>
+
+### Так виглядає на сайті
+
+Тут разом із розміром діють висота рядка, трекінг і жирність з `@theme`.
+
+<Unstyled>
+  <div className="flex flex-col gap-6 rounded-card bg-canvas p-8 text-ink">
+    <div className="font-display text-display">text-display: Прус Марія</div>
+    <div className="font-display text-heading italic">text-heading: Мої роботи</div>
+    <div className="font-display text-logo">text-logo: тільки для логотипа</div>
+    <div className="font-body text-lead">text-lead: Проєктую лендинги та вебсайти</div>
+    <div className="font-body text-body">text-body: Відвідувачі швидко розуміють пропозицію</div>
+    <div className="font-body text-caption">text-caption: UX/UI Designer</div>
+  </div>
+</Unstyled>
+
+## Радіуси
+
+<Unstyled>
+  <div className="grid grid-cols-2 gap-4 rounded-card bg-canvas p-8 font-body text-body text-ink">
+    <div className="rounded-control bg-surface p-8 text-center">rounded-control</div>
+    <div className="rounded-card bg-surface p-8 text-center">rounded-card</div>
+  </div>
+</Unstyled>
+
+## Пропорції зображень
+
+<Unstyled>
+  <div className="grid grid-cols-2 items-start gap-4 rounded-card bg-canvas p-8 font-body text-body text-ink">
+    <div className="flex aspect-portrait items-center justify-center rounded-card bg-surface">aspect-portrait</div>
+    <div className="flex aspect-cover items-center justify-center rounded-card bg-surface">aspect-cover</div>
+  </div>
+</Unstyled>
+
+## Відступи
+
+Число в назві класу відповідає кроку, наприклад `p-2` або `gap-6`.
+
+<Unstyled>
+  <div className="flex items-end gap-6 rounded-card bg-canvas p-8 font-body text-caption text-ink">
+    <div className="flex flex-col items-center gap-2"><div className="h-2 w-2 bg-ink-muted" />2</div>
+    <div className="flex flex-col items-center gap-2"><div className="h-3 w-3 bg-ink-muted" />3</div>
+    <div className="flex flex-col items-center gap-2"><div className="h-4 w-4 bg-ink-muted" />4</div>
+    <div className="flex flex-col items-center gap-2"><div className="h-6 w-6 bg-ink-muted" />6</div>
+    <div className="flex flex-col items-center gap-2"><div className="h-8 w-8 bg-ink-muted" />8</div>
+  </div>
+</Unstyled>
