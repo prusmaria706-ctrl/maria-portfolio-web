@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ButtonStories from "./Button.stories";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Кнопка, яка виконує дію: відкрити щось на сторінці, надіслати форму, завантажити.
+
+## Параметри
+
+- `children` — напис на кнопці. Обов’язковий.
+- `variant` — `primary` (за замовчуванням) або `secondary`.
+- `disabled` — вимикає дію. За замовчуванням `false`.
+- `disabledReason` — пояснення під вимкненою кнопкою. За замовчуванням «Ця дія зараз недоступна.»
+- `type` — за замовчуванням `button`. Для надсилання форми передайте `submit`.
+- `onClick` та інші атрибути звичайної кнопки. `className` і `style` не приймаються.
+
+## Варіанти і стани
+
+**primary** — темна кнопка для головної дії. **secondary** — кнопка з обводкою для другорядної.
+
+- **default**: primary — `bg-ink`, `text-canvas`; secondary — `border-ink-muted`, `text-ink`.
+- **hover**: primary — `bg-accent`, `text-ink`; secondary — `bg-surface`, `border-ink`.
+- **focus** (з клавіатури): контур `ink` з відступом від кнопки.
+- **disabled**: primary — `bg-ink-muted`; secondary — пунктирна обводка, `text-ink-muted`. Під кнопкою є пояснення.
+
+Вимкнена кнопка отримує `aria-disabled`, а не атрибут `disabled`: до неї можна дійти клавішею Tab,
+а пояснення зв’язане з нею через `aria-describedby`. Клік, Enter і Space нічого не виконують.
+
+## Токени
+
+- Кольори: `ink`, `ink-muted`, `canvas`, `accent`, `surface`.
+- Радіус: `rounded-control`.
+- Текст: `font-body`, `text-body` (напис), `text-caption` (пояснення).
+- Відступи: `px-8`, `py-4`, `gap-2`.
+
+## Коли використовувати
+
+- Так: для дії. На одному екрані варто мати одну `primary`.
+- Ні: для переходу на іншу сторінку чи сайт — це посилання, а не кнопка.
+- Ні: на темному фоні — контур фокуса `ink` там буде погано видно.
+
+## Як брати в код
+
+```tsx
+import { Button } from "@/components/Button";
+
+<Button type="submit">Надіслати</Button>
+
+<Button variant="secondary" disabled disabledReason="Резюме ще готується.">
+  Завантажити резюме
+</Button>
+```
+
+`onClick` можна передавати лише з клієнтського компонента (`"use client"`).
+
+## Спробувати
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
