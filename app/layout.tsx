@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { manrope, playfair } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,8 +10,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html
+      lang="uk"
+      className={`${playfair.variable} ${manrope.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-canvas font-body text-body text-ink">
+        {children}
+      </body>
     </html>
   );
 }

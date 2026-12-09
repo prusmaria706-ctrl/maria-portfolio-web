@@ -1,3 +1,75 @@
 @import "tailwindcss";
 
-/* Токени дизайн-системи (кольори, типографіка, відступи, скло) додаються сюди через @theme. */
+/* Токени дизайн-системи. Єдине джерело значень: затверджені за макетом першого екрана.
+   Рядки з "initial" вимикають стандартні набори Tailwind: працює лише те, що перелічено тут. */
+@theme {
+  /* Кольори */
+  --color-*: initial;
+  --color-canvas: #d6dfee; /* фон сторінки */
+  --color-surface: #ebf0f8; /* картки й поля */
+  --color-line: #fcf8f7; /* декоративні лінії, рамки меню й карток */
+  --color-accent: #86a0ee;
+  --color-ink: #0f0f0d; /* текст, фон темної кнопки */
+  --color-ink-muted: #4a5163; /* другорядний текст, межа поля */
+  --color-danger: #b3261e; /* помилка */
+
+  /* Розміри тексту з висотою рядка */
+  --text-*: initial;
+
+  --text-caption: 1rem; /* 16px */
+  --text-caption--line-height: 1.5rem; /* 24px */
+  --text-caption--letter-spacing: 0.1em;
+  --text-caption--font-weight: 400;
+
+  --text-body: 1.25rem; /* 20px */
+  --text-body--line-height: 1.5rem; /* 24px */
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+
+  --text-lead: 1.75rem; /* 28px */
+  --text-lead--line-height: 2.375rem; /* 38px */
+  --text-lead--letter-spacing: 0em;
+  --text-lead--font-weight: 400;
+
+  --text-heading: 3.375rem; /* 54px, у макеті курсив: додавати клас italic */
+  --text-heading--line-height: 4.5rem; /* 72px */
+  --text-heading--letter-spacing: 0em;
+  --text-heading--font-weight: 400;
+
+  --text-display: 4.5rem; /* 72px */
+  --text-display--line-height: 6rem; /* 96px */
+  --text-display--letter-spacing: 0em;
+  --text-display--font-weight: 600;
+
+  /* Окремий розмір лише для логотипа */
+  --text-logo: 2.25rem; /* 36px */
+  --text-logo--line-height: 3rem; /* 48px */
+  --text-logo--letter-spacing: 0em;
+  --text-logo--font-weight: 600;
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 9999px; /* кнопки, поля */
+  --radius-card: 24px; /* картки */
+
+  /* Пропорції зображень */
+  --aspect-*: initial;
+  --aspect-portrait: 3 / 4;
+  --aspect-cover: 4 / 3;
+
+  /* Відступи: п’ять кроків (і нуль для скидання) */
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+}
+
+/* Шрифти. "inline" потрібен, бо самі змінні шрифтів задає next/font (app/fonts.ts). */
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-playfair), serif;
+  --font-body: var(--font-manrope), sans-serif;
+}
