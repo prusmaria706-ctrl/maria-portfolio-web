@@ -1,0 +1,55 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as ProjectCardStories from "./ProjectCard.stories";
+
+<Meta of={ProjectCardStories} />
+
+# ProjectCard
+
+Картка роботи для списку проєктів: обкладинка, назва й посилання.
+
+## Параметри
+
+- `title` — назва роботи. Обов’язковий.
+- `cover` — обкладинка, імпортований файл з `assets/`. Обов’язковий.
+- `href` — адреса проєкту. Обов’язковий.
+- `coverAlt` — опис обкладинки. За замовчуванням порожній: обкладинка вважається прикрасою.
+- `linkLabel` — напис посилання. За замовчуванням «Переглянути проєкт».
+
+## Стани
+
+- **default**: `bg-surface`, `border-line`, посилання підкреслене.
+- **hover** (над будь-якою частиною картки): `border-ink`, підкреслення посилання товстішає.
+- **focus** (з клавіатури): контур `ink` навколо всієї картки.
+
+Клікабельна вся картка, але для клавіатури це одне посилання: один крок Tab, Enter відкриває проєкт.
+Скринрідер читає напис посилання, а потім назву роботи.
+
+## Токени
+
+- Кольори: `surface`, `line`, `ink`.
+- Радіус: `rounded-card`.
+- Пропорція обкладинки: `aspect-cover`.
+- Текст: `font-body`, `text-lead` (назва, заголовок третього рівня), `text-body` (посилання).
+- Відступи: `p-4`, `gap-4`, `gap-2`.
+
+## Коли використовувати
+
+- Так: для роботи в списку проєктів, під заголовком секції другого рівня.
+- Ні: коли в картці потрібна ще одна кнопка чи посилання — розтягнуте посилання їх перекриє.
+
+## Як брати в код
+
+```tsx
+import cover from "@/assets/cover-placeholder-1.png";
+import { ProjectCard } from "@/components/ProjectCard";
+
+<ProjectCard title="Лендинг для флориста" cover={cover} href="/projects/florist" />
+```
+
+Ширину картки задає сітка, у якій вона стоїть. Файли `cover-placeholder-*` — тимчасові заглушки.
+
+## Спробувати
+
+<Canvas of={ProjectCardStories.Playground} />
+
+<Controls of={ProjectCardStories.Playground} />

@@ -32,6 +32,7 @@
 
 - `Button` (`components/Button.tsx`): кнопка дії, варіанти `primary` і `secondary`. Вимкнення через `disabled` з поясненням `disabledReason`. Для переходів між сторінками не використовуй, це посилання.
 - `TextField` (`components/TextField.tsx`): однорядкове поле з обов’язковим видимим підписом `label`. Помилка через `error` і `errorMessage`, коли її показувати, вирішує форма. Багаторядкового тексту не підтримує.
+- `ProjectCard` (`components/ProjectCard.tsx`): картка роботи з `title`, `cover` (імпорт з `assets/`) і `href`. Клікабельна вся картка, тому інших кнопок чи посилань усередину не додавай. Файли `assets/cover-placeholder-*` — тимчасові заглушки.
 
 ## Правила
 
