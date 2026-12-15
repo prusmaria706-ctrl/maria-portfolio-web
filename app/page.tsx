@@ -29,8 +29,8 @@ export default function Home() {
             className="flex flex-wrap items-center justify-between gap-4 p-4"
           >
             <p className="font-display text-logo lg:flex-1">Марія Прус</p>
-            {/* На вузькому екрані меню стоїть праворуч: туди відкривається список. */}
-            <div className="order-last md:order-none">
+            {/* До 1024 px меню в окремому рядку під іменем і «Написати»: на 375 воно стоїть праворуч, туди відкривається список. */}
+            <div className="order-last lg:order-none">
               <Navigation />
             </div>
             <div className="flex justify-end lg:flex-1">
