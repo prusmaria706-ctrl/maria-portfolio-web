@@ -24,12 +24,10 @@ export default function Home() {
             id="navigation"
             className="flex flex-wrap items-center justify-between gap-4 p-4"
           >
-            <p className="font-display text-logo lg:flex-1">Марія Прус</p>
-            {/* До 1024 px меню в окремому рядку під іменем і «Написати»: на 375 воно стоїть праворуч, туди відкривається список. */}
-            <div className="order-last lg:order-none">
-              <Navigation />
-            </div>
-            <div className="flex justify-end lg:flex-1">
+            <p className="flex-1 font-display text-logo">Марія Прус</p>
+            {/* До 1024 px меню випадне: кнопка «Меню» стоїть праворуч від імені, пункти відкриваються окремою панеллю. «Написати» до 640 px є в меню як «Контакти». */}
+            <Navigation />
+            <div className="hidden justify-end sm:flex lg:flex-1">
               <LinkButton href="/#contacts">Написати</LinkButton>
             </div>
           </header>
@@ -62,27 +60,30 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative -z-20 aspect-portrait w-full lg:absolute lg:inset-y-0 lg:right-8 lg:aspect-auto lg:w-1/2">
-              <Image
-                src={portrait}
-                alt="Марія Прус"
-                fill
-                preload
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-contain object-bottom"
-              />
-            </div>
-
-            <div className="flex flex-col items-start p-8">
-              <div className="flex flex-col items-start gap-2">
-                <Image src={star} alt="" />
-                <Image src={lineInk} alt="" />
+            {/* До 1024 px підпис лежить на нижній частині фото, тому він світлий. */}
+            <div className="grid lg:contents">
+              <div className="relative -z-20 col-start-1 row-start-1 aspect-portrait w-full lg:absolute lg:inset-y-0 lg:right-8 lg:aspect-auto lg:w-1/2">
+                <Image
+                  src={portrait}
+                  alt="Марія Прус"
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-contain object-bottom"
+                />
               </div>
-              <p className="mt-2 text-caption uppercase">
-                Естетика. Логіка.
-                <br />
-                Турбота про користувача.
-              </p>
+
+              <div className="col-start-1 row-start-1 flex flex-col items-start self-end p-8 text-line lg:text-ink">
+                <div className="flex flex-col items-start gap-2 invert lg:invert-0">
+                  <Image src={star} alt="" />
+                  <Image src={lineInk} alt="" />
+                </div>
+                <p className="mt-2 text-caption uppercase">
+                  Естетика. Логіка.
+                  <br />
+                  Турбота про користувача.
+                </p>
+              </div>
             </div>
           </section>
         </div>

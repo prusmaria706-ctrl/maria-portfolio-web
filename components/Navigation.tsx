@@ -12,7 +12,7 @@ export type NavigationProps = {
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
-/** Головне меню: горизонтальне на широкому екрані, випадне на вузькому. */
+/** Головне меню: горизонтальне на широкому екрані, випадне до 1024 px. */
 export function Navigation({ active }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -54,13 +54,13 @@ export function Navigation({ active }: NavigationProps) {
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen(!open)}
-        className={`cursor-pointer rounded-control border border-ink-muted px-6 py-3 hover:bg-surface aria-expanded:bg-surface md:hidden ${focusRing}`}
+        className={`cursor-pointer rounded-control border border-ink-muted px-6 py-3 hover:bg-surface aria-expanded:bg-surface lg:hidden ${focusRing}`}
       >
         Меню
       </button>
       <ul
         id={listId}
-        className={`${open ? "flex" : "hidden"} absolute top-full right-0 z-10 mt-2 w-max flex-col rounded-card border border-line bg-surface p-2 md:static md:mt-0 md:flex md:flex-row md:rounded-control md:bg-transparent`}
+        className={`${open ? "flex" : "hidden"} absolute top-full right-0 z-10 mt-2 w-max flex-col rounded-card border border-line bg-surface p-2 lg:static lg:mt-0 lg:flex lg:flex-row lg:rounded-control lg:bg-transparent`}
       >
         {navigationItems.map((item) => {
           const current = item.id === active;
@@ -73,7 +73,7 @@ export function Navigation({ active }: NavigationProps) {
                 className={`block rounded-control px-6 py-3 ${focusRing} ${
                   current
                     ? "bg-ink text-canvas"
-                    : "hover:bg-canvas hover:underline md:hover:bg-surface"
+                    : "hover:bg-canvas hover:underline lg:hover:bg-surface"
                 }`}
               >
                 {item.label}
