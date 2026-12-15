@@ -52,6 +52,16 @@
 
 Спільний вигляд `Button` і `LinkButton` задано в `components/buttonStyles.ts`, змінюй його там.
 
+## Форма заявки
+
+Секція `#contacts`: `app/contacts-section.tsx`, форма `app/contact-form.tsx`. Повний опис, тексти й поведінка: `docs/homepage.md`, розділи 5.1–5.3.
+
+- Правила й тексти помилок живуть лише в `lib/contact-schema.ts`; їх викликають і браузер, і сервер. Тексти в іншому місці не дублюй.
+- Надсилання: Server Action `submitContact` (`app/contact-actions.ts`) → `lib/send-lead.ts` → Resend. Тема листа «Заявка з сайту від {ім’я}», `Reply-To` — пошта з форми.
+- Змінні середовища в `.env.local` (приклад у `.env.example`, значення не коміть і не показуй): `RESEND_API_KEY`, `CONTACT_TO_EMAIL`; за потреби `CONTACT_FROM_EMAIL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `FORM_SECRET`. Після зміни змінних перезапусти `npm run dev`. На хостингу їх додають окремо.
+- Захист: приховане поле `website`, одноразовий ключ форми (`lib/form-key.ts`, не раніше ніж через 3 с, приймається раз), вимкнена кнопка на час запиту. Введене зберігається при помилці.
+- Без ключа Resend у розробці заявка лише пишеться в консоль; у production це збій надсилання.
+
 ## Button чи LinkButton
 
 - `Button`: щось відбувається на місці — надіслати форму, відкрити вікно.

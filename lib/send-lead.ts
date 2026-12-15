@@ -38,7 +38,7 @@ export async function sendLead(values: ContactValues): Promise<SendResult> {
         from: `Заявки з сайту <${process.env.CONTACT_FROM_EMAIL ?? "onboarding@resend.dev"}>`,
         to: [to],
         reply_to: values.email,
-        subject: `Нова заявка від ${values.name}`,
+        subject: `Заявка з сайту від ${values.name}`,
         text: `Ім’я: ${values.name}\nПошта: ${values.email}\n\n${values.message}`,
       }),
     });
