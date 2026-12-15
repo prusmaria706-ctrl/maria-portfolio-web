@@ -17,7 +17,13 @@ export default function Home() {
       <main>
         <div className="relative isolate flex min-h-svh flex-col overflow-hidden">
           {/* Шари знизу вгору: сітка, портрет, градієнт, текст. */}
-          <Image src={grid} alt="" fill className="-z-30 object-cover" />
+          {/* До 1024 px сітка має природну висоту: перша горизонтальна лінія лежить на 98 px, під шапкою, і не перетинає підпис «UX/UI дизайнерка». */}
+          <Image
+            src={grid}
+            alt=""
+            fill
+            className="-z-30 h-[1025px]! object-cover lg:h-full!"
+          />
           <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-transparent from-64% to-accent" />
 
           <header
