@@ -78,8 +78,10 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col items-start p-8">
-              <Image src={star} alt="" />
-              <Image src={lineInk} alt="" />
+              <div className="flex flex-col items-start gap-2">
+                <Image src={star} alt="" />
+                <Image src={lineInk} alt="" />
+              </div>
               <p className="mt-2 text-caption uppercase">
                 Естетика. Логіка.
                 <br />
