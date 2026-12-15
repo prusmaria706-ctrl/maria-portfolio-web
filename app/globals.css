@@ -89,7 +89,9 @@
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
+      /* --i зсуває діапазон: блоки в ряду з'являються по черзі. */
+      animation-range: entry calc(var(--i, 0) * 12%) entry
+        calc(70% + var(--i, 0) * 12%);
     }
   }
 }

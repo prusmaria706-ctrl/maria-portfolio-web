@@ -7,13 +7,11 @@ import star from "@/assets/star.svg";
 import { LinkButton } from "@/components/LinkButton";
 import { Navigation } from "@/components/Navigation";
 import { AboutSection } from "./about-section";
+import { ProjectsSection } from "./projects-section";
 
 // Каркас секцій після першого екрана, у порядку з docs/homepage.md.
 // Наповнення додається окремо для кожної секції.
-const sections = [
-  { id: "projects", title: "Проєкти" },
-  { id: "contacts", title: "Контакти" },
-];
+const sections = [{ id: "contacts", title: "Контакти" }];
 
 export default function Home() {
   return (
@@ -92,6 +90,8 @@ export default function Home() {
         </div>
 
         <AboutSection />
+
+        <ProjectsSection />
 
         {sections.map((section) => (
           <section
