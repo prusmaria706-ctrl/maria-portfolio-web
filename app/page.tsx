@@ -54,8 +54,8 @@ export default function Home() {
               </h1>
               <p className="text-body md:text-lead">
                 Створюю зрозумілі та естетичні лендинги{" "}
-                <br className="hidden lg:block" />й вебсайти для малого бізнесу,
-                які допомагають <br className="hidden lg:block" />
+                <br className="hidden xl:block" />й вебсайти для малого бізнесу,
+                які допомагають <br className="hidden xl:block" />
                 залучати клієнтів і розвивати бренд.
               </p>
               <div className="flex flex-wrap gap-4">
