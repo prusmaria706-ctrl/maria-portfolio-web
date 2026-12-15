@@ -45,3 +45,6 @@ storybook-static
 
 # збірка Storybook: Vercel робить її сам під час деплою
 /public/storybook/
+
+# Приклад змінних для форми заявки: скопіюйте в .env.local і заповніть.
+!.env.example

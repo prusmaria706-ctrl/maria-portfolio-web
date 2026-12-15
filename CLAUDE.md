@@ -44,7 +44,8 @@
 
 - `Button` (`components/Button.tsx`): кнопка дії, варіанти `primary` і `secondary`. Вимкнення через `disabled` з поясненням `disabledReason`. Коли брати, див. нижче.
 - `LinkButton` (`components/LinkButton.tsx`): посилання у вигляді кнопки зі стрілкою, з `href` і варіантами `primary` та `secondary`.
-- `TextField` (`components/TextField.tsx`): однорядкове поле з обов’язковим видимим підписом `label`. Помилка через `error` і `errorMessage`, коли її показувати, вирішує форма. Багаторядкового тексту не підтримує.
+- `TextField` (`components/TextField.tsx`): однорядкове поле з обов’язковим видимим підписом `label`. Помилка через `error` і `errorMessage`, коли її показувати, вирішує форма. Багаторядкового тексту не підтримує: для нього `TextArea`.
+- `TextArea` (`components/TextArea.tsx`): багаторядкове поле з видимим підписом `label`, підказкою `hint`, лічильником при `maxLength` і помилкою `error` / `errorMessage`, як `TextField`.
 - `ProjectCard` (`components/ProjectCard.tsx`): картка роботи з `title`, `cover` (WebP 4:3 з `assets/projects/`), `href`, а також необов’язковими `meta` (тип роботи), `description` (одне речення) і `coverAlt`. Клікабельна вся картка, тому інших кнопок чи посилань усередину не додавай.
 - `Navigation` (`components/Navigation.tsx`): головне меню з поточним пунктом `active`; на вузькому екрані відкривається кнопкою. Назви й адреси пунктів задані в `navigationItems` (`components/navigationItems.ts`), змінюй лише там: з нього ж береться навігація футера. Логотипа й кнопки «Написати» в ньому немає.
 - `Footer` (`components/Footer.tsx`): компактний підвал з `id="footer"`: ім’я, навігація з `navigationItems`, кнопка «Написати», копірайт, «На початок» і профілі `channels` (Telegram, Behance; показуються лише передані, відкриваються в новій вкладці). Ставиться один раз, останнім на сторінці.

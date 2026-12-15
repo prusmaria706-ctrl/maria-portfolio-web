@@ -96,6 +96,24 @@
   }
 }
 
+/* Плавна поява повідомлень форми (успіх, зведення помилок). */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    animation: fade-up 400ms ease-out both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
