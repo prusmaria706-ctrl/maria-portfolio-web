@@ -70,6 +70,17 @@
   --spacing-4: 16px;
   --spacing-6: 24px;
   --spacing-8: 32px;
+
+  /* Токени розкладки сторінок. Не входять у шкалу відступів компонентів. */
+  --spacing-section: 64px; /* вертикальний відступ секції: py-section */
+  --container-content: 80rem; /* 1280px, ширина контенту секцій: max-w-content */
+}
+
+/* Плавна прокрутка до якорів, якщо користувач не вимкнув анімації в системі. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Шрифти. "inline" потрібен, бо самі змінні шрифтів задає next/font (app/fonts.ts). */
