@@ -4,14 +4,12 @@ import portrait from "@/assets/hero-portrait.png";
 import lineAccent from "@/assets/line-accent.svg";
 import lineInk from "@/assets/line-ink.svg";
 import star from "@/assets/star.svg";
+import { Footer } from "@/components/Footer";
 import { LinkButton } from "@/components/LinkButton";
 import { Navigation } from "@/components/Navigation";
 import { AboutSection } from "./about-section";
+import { ContactsSection } from "./contacts-section";
 import { ProjectsSection } from "./projects-section";
-
-// Каркас секцій після першого екрана, у порядку з docs/homepage.md.
-// Наповнення додається окремо для кожної секції.
-const sections = [{ id: "contacts", title: "Контакти" }];
 
 export default function Home() {
   return (
@@ -93,30 +91,19 @@ export default function Home() {
 
         <ProjectsSection />
 
-        {sections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            aria-labelledby={`${section.id}-title`}
-            className="py-section"
-          >
-            <div className="mx-auto max-w-content px-8">
-              <h2
-                id={`${section.id}-title`}
-                className="font-display text-lead italic md:text-heading"
-              >
-                {section.title}
-              </h2>
-            </div>
-          </section>
-        ))}
+        <ContactsSection />
       </main>
 
-      <footer id="footer" className="bg-surface py-section">
-        <div className="mx-auto max-w-content px-8">
-          <p className="font-display text-logo">Марія Прус</p>
-        </div>
-      </footer>
+      <Footer
+        channels={[
+          { label: "Telegram", href: "https://t.me/mwyyrr", icon: "telegram" },
+          {
+            label: "Behance",
+            href: "https://www.behance.net/95bcc264",
+            icon: "behance",
+          },
+        ]}
+      />
     </>
   );
 }
