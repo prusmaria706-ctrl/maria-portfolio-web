@@ -6,11 +6,11 @@ import lineInk from "@/assets/line-ink.svg";
 import star from "@/assets/star.svg";
 import { LinkButton } from "@/components/LinkButton";
 import { Navigation } from "@/components/Navigation";
+import { AboutSection } from "./about-section";
 
 // Каркас секцій після першого екрана, у порядку з docs/homepage.md.
 // Наповнення додається окремо для кожної секції.
 const sections = [
-  { id: "about", title: "Про мене" },
   { id: "projects", title: "Проєкти" },
   { id: "contacts", title: "Контакти" },
 ];
@@ -88,6 +88,8 @@ export default function Home() {
             </div>
           </section>
         </div>
+
+        <AboutSection />
 
         {sections.map((section) => (
           <section

@@ -83,6 +83,28 @@
   }
 }
 
+/* Поява блоку при прокрутці: плавно виїжджає знизу. Без підтримки браузером або з вимкненими анімаціями блок просто видно. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Шрифти. "inline" потрібен, бо самі змінні шрифтів задає next/font (app/fonts.ts). */
 @theme inline {
   --font-*: initial;
