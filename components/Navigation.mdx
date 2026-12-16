@@ -10,7 +10,9 @@ import * as NavigationStories from "./Navigation.stories";
 
 ## Параметри
 
-- `active` — поточний пункт: `about`, `projects` або `contacts`. Без нього жоден не виділений.
+- `active` — необов’язковий: `about`, `projects` або `contacts`. Без нього поточний пункт визначається
+  за адресою сторінки (`usePathname`): `/about` — «Про мене», `/contact` — «Контакти», на інших адресах
+  жоден не виділений. У шапці сайту `active` не передається.
 
 Назви й адреси задані в `components/navigationItems.ts` (`navigationItems`), звідти ж їх бере `Footer`:
 `/about` і `/contact` (окремі сторінки), `/#projects` (блок кейсів). `/#projects` — якір
@@ -27,7 +29,7 @@ import * as NavigationStories from "./Navigation.stories";
 
 ## Вузький екран
 
-Нижче точки перелому `md` замість пунктів є кнопка «Меню».
+Нижче точки перелому `lg` (1024 px) замість пунктів є кнопка «Меню». Зона натискання кнопки й кожного пункту — щонайменше 44 × 44 px.
 
 - Кнопка відкриває й закриває список поверх контенту, сторінка не зсувається.
 - **Escape** закриває меню й повертає фокус на кнопку.
@@ -52,7 +54,7 @@ import * as NavigationStories from "./Navigation.stories";
 ```tsx
 import { Navigation } from "@/components/Navigation";
 
-<Navigation active="about" />
+<Navigation />
 ```
 
 ## Спробувати

@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { navigationItems } from "./navigationItems";
 
 export type NavigationProps = {
-  /** Пункт, на якому зараз перебуває відвідувач. */
+  /** Виділений пункт. Без нього визначається за адресою сторінки. */
   active?: (typeof navigationItems)[number]["id"];
 };
 
@@ -18,6 +19,11 @@ export function Navigation({ active }: NavigationProps) {
   const navRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
+  // Шапка живе у спільному layout, тому поточну сторінку компонент визначає сам.
+  // «Проєкти» — якір на головній, за адресою не виділяється.
+  const pathname = usePathname();
+  const activeId =
+    active ?? navigationItems.find((item) => item.href === pathname)?.id;
 
   useEffect(() => {
     if (!open) return;
@@ -54,7 +60,7 @@ export function Navigation({ active }: NavigationProps) {
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen(!open)}
-        className={`cursor-pointer rounded-control border border-ink-muted px-6 py-3 hover:bg-surface aria-expanded:bg-surface lg:hidden ${focusRing}`}
+        className={`min-h-11 min-w-11 cursor-pointer rounded-control border border-ink-muted px-6 py-3 hover:bg-surface aria-expanded:bg-surface lg:hidden ${focusRing}`}
       >
         Меню
       </button>
@@ -63,14 +69,14 @@ export function Navigation({ active }: NavigationProps) {
         className={`${open ? "flex" : "hidden"} absolute top-full right-0 z-10 mt-2 w-max flex-col rounded-card border border-line bg-surface p-2 lg:static lg:mt-0 lg:flex lg:flex-row lg:rounded-control lg:bg-transparent`}
       >
         {navigationItems.map((item) => {
-          const current = item.id === active;
+          const current = item.id === activeId;
           return (
             <li key={item.id}>
               <Link
                 href={item.href}
                 aria-current={current ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className={`block rounded-control px-6 py-3 ${focusRing} ${
+                className={`block min-h-11 min-w-11 rounded-control px-6 py-3 ${focusRing} ${
                   current
                     ? "bg-ink text-canvas"
                     : "hover:bg-canvas hover:underline lg:hover:bg-surface"

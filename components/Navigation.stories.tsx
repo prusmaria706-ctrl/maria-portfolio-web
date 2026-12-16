@@ -29,6 +29,8 @@ const meta = {
   ],
   argTypes: {
     active: {
+      description:
+        "Виділений пункт. На сайті не передається: визначається за адресою сторінки.",
       control: {
         type: "select",
         labels: {
