@@ -76,3 +76,4 @@
 
 - План сайту: `docs/plan.md`
 - Опис головної сторінки: `docs/homepage.md`
+- Спільний layout, шапка і футер: `docs/layout.md`

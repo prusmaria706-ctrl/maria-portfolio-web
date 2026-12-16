@@ -4,113 +4,89 @@ import portrait from "@/assets/hero-portrait.png";
 import lineAccent from "@/assets/line-accent.svg";
 import lineInk from "@/assets/line-ink.svg";
 import star from "@/assets/star.svg";
-import { Footer } from "@/components/Footer";
 import { LinkButton } from "@/components/LinkButton";
-import { Navigation } from "@/components/Navigation";
 import { AboutSection } from "./about-section";
 import { ContactsSection } from "./contacts-section";
 import { ProjectsSection } from "./projects-section";
 
 export default function Home() {
+  // main з contents: секції стають рядками сітки body (app/layout.tsx), тож перший екран займає і рядок шапки.
   return (
-    <>
-      <main>
-        <div className="relative isolate flex min-h-svh flex-col overflow-hidden">
-          {/* Шари знизу вгору: сітка, портрет, градієнт, текст. */}
-          {/* До 1024 px сітка має природну висоту: перша горизонтальна лінія лежить на 98 px, під шапкою, і не перетинає підпис «UX/UI дизайнерка». */}
-          <Image
-            src={grid}
-            alt=""
-            fill
-            className="-z-30 h-[1025px]! object-cover lg:h-full!"
-          />
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-transparent from-64% to-accent" />
+    <main className="contents">
+      {/* Задає двом рядкам (шапка + перший екран) висоту щонайменше в екран: min-height самої subgrid рядків не розтягує. */}
+      <div aria-hidden className="col-start-1 row-span-2 row-start-1 min-h-svh" />
+      <div className="relative isolate col-start-1 row-span-2 row-start-1 grid grid-rows-subgrid overflow-hidden">
+        {/* Шари знизу вгору: сітка, портрет, градієнт, текст. */}
+        {/* До 1024 px сітка має природну висоту: перша горизонтальна лінія лежить на 98 px, під шапкою, і не перетинає підпис «UX/UI дизайнерка». */}
+        <Image
+          src={grid}
+          alt=""
+          fill
+          className="-z-30 h-[1025px]! object-cover lg:h-full!"
+        />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-transparent from-64% to-accent" />
 
-          <header
-            id="navigation"
-            className="flex flex-wrap items-center justify-between gap-4 p-4"
-          >
-            <p className="flex-1 font-display text-logo">Марія Прус</p>
-            {/* До 1024 px меню випадне: кнопка «Меню» стоїть праворуч від імені, пункти відкриваються окремою панеллю. «Написати» до 640 px є в меню як «Контакти». */}
-            <Navigation />
-            <div className="hidden justify-end sm:flex lg:flex-1">
-              <LinkButton href="/#contacts">Написати</LinkButton>
+        <section id="hero" className="row-start-2 flex flex-col">
+          <div className="flex flex-1 flex-col items-start justify-center gap-6 p-8 lg:w-3/5">
+            <p className="flex items-center gap-8 text-caption uppercase">
+              <Image src={lineAccent} alt="" />
+              UX/UI дизайнерка
+            </p>
+            <h1 className="flex flex-col gap-4 font-display">
+              <span className="text-title xl:text-display">
+                Дизайн, що відчуває.
+              </span>
+              <span className="text-lead italic md:text-heading">
+                Інтерфейси, що працюють.
+              </span>
+            </h1>
+            <p className="text-body md:text-lead">
+              Створюю зрозумілі та естетичні лендинги{" "}
+              <br className="hidden xl:block" />й вебсайти для малого бізнесу,
+              які допомагають <br className="hidden xl:block" />
+              залучати клієнтів і розвивати бренд.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <LinkButton href="/#projects">Переглянути проєкти</LinkButton>
+              <LinkButton href="/#contacts" variant="secondary">
+                Обговорити проєкт
+              </LinkButton>
             </div>
-          </header>
+          </div>
 
-          <section id="hero" className="flex flex-1 flex-col">
-            <div className="flex flex-1 flex-col items-start justify-center gap-6 p-8 lg:w-3/5">
-              <p className="flex items-center gap-8 text-caption uppercase">
-                <Image src={lineAccent} alt="" />
-                UX/UI дизайнерка
+          {/* До 1024 px підпис лежить на нижній частині фото, тому він світлий. */}
+          <div className="grid lg:contents">
+            <div className="relative -z-20 col-start-1 row-start-1 aspect-portrait w-full lg:absolute lg:inset-y-0 lg:right-8 lg:aspect-auto lg:w-1/2">
+              <Image
+                src={portrait}
+                alt="Марія Прус"
+                fill
+                preload
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-contain object-bottom"
+              />
+            </div>
+
+            <div className="col-start-1 row-start-1 flex flex-col items-start self-end p-8 text-line lg:text-ink">
+              <div className="flex flex-col items-start gap-2 invert lg:invert-0">
+                <Image src={star} alt="" />
+                <Image src={lineInk} alt="" />
+              </div>
+              <p className="mt-2 text-caption uppercase">
+                Естетика. Логіка.
+                <br />
+                Турбота про користувача.
               </p>
-              <h1 className="flex flex-col gap-4 font-display">
-                <span className="text-title xl:text-display">
-                  Дизайн, що відчуває.
-                </span>
-                <span className="text-lead italic md:text-heading">
-                  Інтерфейси, що працюють.
-                </span>
-              </h1>
-              <p className="text-body md:text-lead">
-                Створюю зрозумілі та естетичні лендинги{" "}
-                <br className="hidden xl:block" />й вебсайти для малого бізнесу,
-                які допомагають <br className="hidden xl:block" />
-                залучати клієнтів і розвивати бренд.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <LinkButton href="/#projects">Переглянути проєкти</LinkButton>
-                <LinkButton href="/#contacts" variant="secondary">
-                  Обговорити проєкт
-                </LinkButton>
-              </div>
             </div>
+          </div>
+        </section>
+      </div>
 
-            {/* До 1024 px підпис лежить на нижній частині фото, тому він світлий. */}
-            <div className="grid lg:contents">
-              <div className="relative -z-20 col-start-1 row-start-1 aspect-portrait w-full lg:absolute lg:inset-y-0 lg:right-8 lg:aspect-auto lg:w-1/2">
-                <Image
-                  src={portrait}
-                  alt="Марія Прус"
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-contain object-bottom"
-                />
-              </div>
+      <AboutSection />
 
-              <div className="col-start-1 row-start-1 flex flex-col items-start self-end p-8 text-line lg:text-ink">
-                <div className="flex flex-col items-start gap-2 invert lg:invert-0">
-                  <Image src={star} alt="" />
-                  <Image src={lineInk} alt="" />
-                </div>
-                <p className="mt-2 text-caption uppercase">
-                  Естетика. Логіка.
-                  <br />
-                  Турбота про користувача.
-                </p>
-              </div>
-            </div>
-          </section>
-        </div>
+      <ProjectsSection />
 
-        <AboutSection />
-
-        <ProjectsSection />
-
-        <ContactsSection />
-      </main>
-
-      <Footer
-        channels={[
-          { label: "Telegram", href: "https://t.me/mwyyrr", icon: "telegram" },
-          {
-            label: "Behance",
-            href: "https://www.behance.net/95bcc264",
-            icon: "behance",
-          },
-        ]}
-      />
-    </>
+      <ContactsSection />
+    </main>
   );
 }
