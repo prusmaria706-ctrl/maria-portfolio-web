@@ -1,58 +1,28 @@
-import { StepCard } from "./step-card";
-import { steps } from "./steps";
+import { LinkButton } from "@/components/LinkButton";
 
+// Коротка біографія; досвід і «Як я працюю» живуть на /about.
 export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="py-section">
-      <div className="mx-auto grid max-w-content gap-8 px-8 lg:grid-cols-2 lg:gap-8">
-        <div className="reveal flex flex-col gap-6 md:max-w-2/3 lg:max-w-none">
+      <div className="mx-auto grid max-w-content gap-6 px-8 lg:grid-cols-2 lg:gap-8">
+        <div className="reveal flex flex-col gap-6">
           <h2
             id="about-title"
             className="font-display text-lead italic md:text-heading"
           >
-            Про мене
+            Коротко про мене
           </h2>
-          <p className="text-lead">
-            Мене звати Марія, я UX/UI дизайнерка. Створюю сучасні та
-            функціональні вебсайти для малого бізнесу, поєднуючи естетику,
-            зручність і потреби користувачів. Прагну, щоб кожен мій проєкт
-            допомагав бізнесу розкривати свою індивідуальність, залучати
-            клієнтів і будувати довіру до бренду.
-          </p>
-          <p className="text-body leading-8">
-            Маю досвід у графічному дизайні та маркетингу, який допомагає мені
-            комплексно підходити до створення цифрових продуктів. Під час
-            навчання в GoIT поглибила знання з UX/UI-дизайну та отримала
-            практичний досвід у розробці лендингів, редизайні сайтів і
-            проєктуванні вебсервісів.
-          </p>
-          <p className="text-body leading-8">
-            Особливу увагу приділяю дослідженню аудиторії, логіці інтерфейсів та
-            візуальній цілісності. Відкрита до нових проєктів, професійного
-            розвитку та співпраці з командою над сучасними цифровими рішеннями.
-          </p>
-          <p className="text-body leading-8 text-ink-muted">
-            Figma · FigJam · Illustrator · Photoshop · Claude. Адаптив під
-            мобільні, анімації та прототипи з взаємодією. Мови: українська й
-            англійська.
-          </p>
+          <div aria-hidden className="h-px w-full bg-accent" />
         </div>
-
-        <div className="reveal flex flex-col gap-6">
-          <h3 className="font-display text-lead italic md:text-heading">
-            Як я працюю
-          </h3>
-          <ol className="flex flex-col gap-6">
-            {steps.map((step, index) => (
-              <StepCard key={step.title}>
-                <span className="font-display text-lead italic text-[color-mix(in_oklab,var(--color-accent),var(--color-ink)_35%)]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h4 className="font-display text-lead">{step.title}</h4>
-                <p className="text-body">{step.text}</p>
-              </StepCard>
-            ))}
-          </ol>
+        <div className="reveal flex flex-col items-start gap-6 md:max-w-2/3 lg:max-w-none">
+          <p className="font-body text-body md:text-lead">
+            Я Марія, UX/UI дизайнерка з досвідом у графічному дизайні й
+            маркетингу. Створюю сайти для малого бізнесу, на яких відвідувачі
+            швидко знаходять потрібне й можуть легко залишити заявку.
+          </p>
+          <LinkButton href="/about" variant="secondary">
+            Більше про мене
+          </LinkButton>
         </div>
       </div>
     </section>
