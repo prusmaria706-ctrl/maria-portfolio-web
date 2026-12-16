@@ -46,6 +46,16 @@
   --text-display--letter-spacing: 0em;
   --text-display--font-weight: 600;
 
+  --text-hero: clamp(4.5rem, 8.75vw, 7rem); /* 72–112px, заголовок першого екрана /about від 1024px */
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: 0em;
+  --text-hero--font-weight: 600;
+
+  --text-band: clamp(2.5rem, 4.25vw, 4rem); /* 40–64px, напис у смузі на /about від 1024px */
+  --text-band--line-height: 1.25;
+  --text-band--letter-spacing: 0em;
+  --text-band--font-weight: 400;
+
   /* Окремий розмір лише для логотипа */
   --text-logo: 2.25rem; /* 36px */
   --text-logo--line-height: 3rem; /* 48px */

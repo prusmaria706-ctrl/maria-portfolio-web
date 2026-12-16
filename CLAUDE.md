@@ -32,7 +32,9 @@
 - Кольори: `canvas`, `surface`, `line`, `accent`, `ink`, `ink-muted`, `danger`.
 - Шрифти: `font-display` (Playfair Display), `font-body` (Manrope). Підключення: `app/fonts.ts`.
 - Розміри тексту (з висотою рядка): `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-title`, `text-display`. До `text-heading` додавай `italic`; `text-title` — головний заголовок на вузькому екрані.
+- Напис у типографічній смузі на `/about`: окремий плавний розмір `text-band`, від 1024 px.
 - Логотип: окремий розмір `text-logo`, тільки для логотипа.
+- Великий заголовок першого екрана `/about`: окремий плавний розмір `text-hero`, від 1024 px.
 - Радіуси: `rounded-control`, `rounded-card`.
 - Пропорції зображень: `aspect-portrait`, `aspect-cover`.
 - Відступи: рівно п’ять кроків — 8, 12, 16, 24 і 32 px (у класах `2`, `3`, `4`, `6`, `8`, наприклад `p-2`, `gap-6`). `0` лише для скидання. Ця шкала — для компонентів.
