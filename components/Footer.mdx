@@ -11,7 +11,7 @@ import * as FooterStories from "./Footer.stories";
 
 - `channels` — профілі в мережах для нижнього рядка: масив `{ label, href, icon? }`, де `icon` — `telegram` або `behance`. Показуються лише передані. Усі відкриваються в новій вкладці (`target="_blank"`, `rel="noopener noreferrer"`), для скринрідера додано «(відкриється в новій вкладці)».
 
-Пункти навігації не передаються: `Footer` бере їх із `navigationItems` (`components/navigationItems.ts`), тому меню й футер завжди збігаються. `Navigation` у футері не використовується: його мобільна кнопка тут зайва. Кнопка «Написати» — `LinkButton` на `/#contacts`, «На початок» веде на `/#navigation`.
+Пункти навігації не передаються: `Footer` бере їх із `navigationItems` (`components/navigationItems.ts`), тому меню й футер завжди збігаються. `Navigation` у футері не використовується: його мобільна кнопка тут зайва. Кнопка «Написати» — `LinkButton` на `/contact`, «На початок» веде на `#navigation` поточної сторінки.
 
 ## Розкладка
 

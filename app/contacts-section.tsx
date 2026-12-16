@@ -1,7 +1,7 @@
 import { ContactForm } from "./contact-form";
 
 // Завершальна секція: заголовок і вступ ліворуч, форма заявки праворуч.
-// id="contacts" — якір для «Написати» й пункту меню; форма має id="contact-form".
+// id="contacts" — якір для «Обговорити проєкт»; форма має id="contact-form".
 export function ContactsSection() {
   return (
     <section

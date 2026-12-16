@@ -65,7 +65,7 @@ export function Footer({ channels = [] }: FooterProps) {
           </nav>
 
           <div className="lg:flex lg:flex-1 lg:justify-end">
-            <LinkButton href="/#contacts">Написати</LinkButton>
+            <LinkButton href="/contact">Написати</LinkButton>
           </div>
         </div>
 
@@ -126,8 +126,9 @@ export function Footer({ channels = [] }: FooterProps) {
               </li>
             ))}
             <li>
-              <Link
-                href="/#navigation"
+              {/* Звичайний якір без шляху: прокручує вгору ту сторінку, на якій відвідувач зараз. */}
+              <a
+                href="#navigation"
                 className={`${link} group inline-flex items-center gap-2`}
               >
                 На початок
@@ -145,7 +146,7 @@ export function Footer({ channels = [] }: FooterProps) {
                 >
                   <path d="M5.75 11V1M1 5.75 5.75 1 10.5 5.75" />
                 </svg>
-              </Link>
+              </a>
             </li>
           </ul>
         </div>

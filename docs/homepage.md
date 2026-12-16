@@ -5,7 +5,7 @@
 ## 0. Загальне
 
 - **Секції** (зверху вниз): Navigation → Hero → About → Projects → Contact → Footer. Порядок збігається з меню.
-- **Id:** `navigation`, `hero`, `about`, `projects`, `contacts`, `footer`. Id `contacts` у множині, як в адресах `navigationItems` і кнопці «Написати». Форма: `contact-form`.
+- **Id:** `navigation`, `hero`, `about`, `projects`, `contacts`, `footer`. Id `contacts` у множині; на нього веде «Обговорити проєкт». Форма: `contact-form`.
 - **Ім’я:** «Марія Прус», кирилицею.
 - **Стиль:** блакитна палітра (`canvas`, `surface`, `accent`), Playfair Display для заголовків, Manrope для тексту. Заголовки секцій: `font-display text-heading italic`, на вузькому екрані `text-lead italic`.
 - **Заголовки:** один `h1` (hero), `h2` у секціях, `h3` у картках і кроках.
@@ -26,7 +26,7 @@
 ## 1. Navigation
 
 - **id:** `navigation` (на `<header>`).
-- **Зміст:** «Марія Прус» (`text-logo`), меню «Про мене · Проєкти · Контакти», кнопка «Написати» → `/#contacts`.
+- **Зміст:** «Марія Прус» (`text-logo`), меню «Про мене · Проєкти · Контакти», кнопка «Написати» → `/contact`.
 - **Компоненти:** `Navigation`, `LinkButton`. Без змін; пункти й адреси лишаються в `navigationItems`.
 
 | 375 | 768 | 1024 | 1440 |
@@ -141,8 +141,8 @@
 ## 6. Footer
 
 - **id:** `footer`.
-- **Стиль:** компактний, у стилі шапки. Верхній рядок: «Марія Прус» (`text-logo`) з підписом «UX/UI дизайнерка» (`text-caption`, `ink-muted`) ліворуч, горизонтальна навігація з `navigationItems` (`components/navigationItems.ts`) по центру, чорна заокруглена кнопка «Написати» (`LinkButton`, `primary`) → `/#contacts` праворуч. Під тонкою лінією `accent`: «© 2026 Марія Прус» (`text-caption`) ліворуч; праворуч профілі Telegram і Behance та «На початок ↑» → `/#navigation`.
-- **Профілі:** `channels` у `Footer` (назва, адреса, іконка `telegram` або `behance`); показуються лише передані. Іконка контурна, після назви стрілка ↗; відкриваються в новій вкладці (`target="_blank"`, `rel="noopener noreferrer"`, для скринрідера «(відкриється в новій вкладці)»). Адреси: Telegram `https://t.me/mwyyrr`, Behance `https://www.behance.net/95bcc264` (задані в `app/layout.tsx`).
+- **Стиль:** компактний, у стилі шапки. Верхній рядок: «Марія Прус» (`text-logo`) з підписом «UX/UI дизайнерка» (`text-caption`, `ink-muted`) ліворуч, горизонтальна навігація з `navigationItems` (`components/navigationItems.ts`) по центру, чорна заокруглена кнопка «Написати» (`LinkButton`, `primary`) → `/contact` праворуч. Під тонкою лінією `accent`: «© 2026 Марія Прус» (`text-caption`) ліворуч; праворуч профілі Telegram і Behance та «На початок ↑» → `#navigation` (угору поточної сторінки).
+- **Профілі:** `channels` у `Footer` (назва, адреса, іконка `telegram` або `behance`); показуються лише передані. Іконка контурна, після назви стрілка ↗; відкриваються в новій вкладці (`target="_blank"`, `rel="noopener noreferrer"`, для скринрідера «(відкриється в новій вкладці)»). Адреси: Telegram `https://t.me/mwyyrr`, Behance `https://www.behance.net/95bcc264` (задані в `app/channels.ts`).
 - **Компонент:** `Footer` (Storybook і Docs). `Navigation` не використовується: його мобільна кнопка у футері зайва. Фон `bg-surface`, текст `ink`, відступи `py-6`, `gap-6`.
 - **Анімації** (вимикаються при `prefers-reduced-motion`): три блоки (верхній рядок, лінія, нижній рядок) плавно з’являються знизу при прокрутці по черзі (`.reveal`, `--i`); посилання при наведенні й фокусі отримують тонке підкреслення, що виїжджає зліва; стрілка ↗ зсувається вгору праворуч, «↑» вгору, іконка трохи збільшується.
 

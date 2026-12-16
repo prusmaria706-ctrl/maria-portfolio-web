@@ -213,7 +213,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="shrink-0">
-              <LinkButton href="/#contacts">Написати мені</LinkButton>
+              <LinkButton href="/contact">Написати мені</LinkButton>
             </div>
           </div>
         </div>

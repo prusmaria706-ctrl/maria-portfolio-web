@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
+import { channels } from "./channels";
 import { manrope, playfair } from "./fonts";
 import { SiteHeader } from "./site-header";
 import "./globals.css";
@@ -21,16 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-canvas font-body text-body text-ink has-[#hero]:grid has-[#hero]:grid-cols-1 has-[#hero]:grid-rows-[auto_1fr]">
         <SiteHeader />
         {children}
-        <Footer
-          channels={[
-            { label: "Telegram", href: "https://t.me/mwyyrr", icon: "telegram" },
-            {
-              label: "Behance",
-              href: "https://www.behance.net/95bcc264",
-              icon: "behance",
-            },
-          ]}
-        />
+        <Footer channels={channels} />
       </body>
     </html>
   );
