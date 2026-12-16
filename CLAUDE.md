@@ -76,4 +76,5 @@
 
 - План сайту: `docs/plan.md`
 - Опис головної сторінки: `docs/homepage.md`
+- Опис сторінки «Про мене» (`/about`): `docs/about.md`
 - Спільний layout, шапка і футер: `docs/layout.md`
