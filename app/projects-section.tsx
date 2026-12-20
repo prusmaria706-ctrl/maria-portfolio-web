@@ -1,7 +1,13 @@
+import { LinkButton } from "@/components/LinkButton";
 import { ProjectCard } from "@/components/ProjectCard";
+import { getPublishedWorks } from "@/lib/work";
 import { projects } from "./projects";
+import { WorkGrid } from "./work-card";
 
-export function ProjectsSection() {
+export async function ProjectsSection() {
+  // Кейси з CMS: лише опубліковані. Чернетки сюди не потрапляють.
+  const works = await getPublishedWorks();
+
   return (
     <section
       id="projects"
@@ -41,6 +47,24 @@ export function ProjectsSection() {
             </li>
           ))}
         </ul>
+
+        {works.length > 0 && (
+          <div className="flex flex-col gap-6">
+            <h3
+              className="reveal font-display text-lead italic"
+              id="projects-cases-title"
+            >
+              Кейси на сайті
+            </h3>
+            <WorkGrid works={works} />
+          </div>
+        )}
+
+        <div className="reveal">
+          <LinkButton href="/work" variant="secondary">
+            Усі роботи
+          </LinkButton>
+        </div>
       </div>
     </section>
   );

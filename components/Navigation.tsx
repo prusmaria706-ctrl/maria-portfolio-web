@@ -20,10 +20,13 @@ export function Navigation({ active }: NavigationProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
   // Шапка живе у спільному layout, тому поточну сторінку компонент визначає сам.
-  // «Проєкти» — якір на головній, за адресою не виділяється.
+  // Пункт активний і на вкладених адресах: «Роботи» світиться на /work/test-florist.
   const pathname = usePathname();
   const activeId =
-    active ?? navigationItems.find((item) => item.href === pathname)?.id;
+    active ??
+    navigationItems.find(
+      (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
+    )?.id;
 
   useEffect(() => {
     if (!open) return;

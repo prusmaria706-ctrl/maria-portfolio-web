@@ -48,8 +48,8 @@
 - `LinkButton` (`components/LinkButton.tsx`): посилання у вигляді кнопки зі стрілкою, з `href` і варіантами `primary` та `secondary`.
 - `TextField` (`components/TextField.tsx`): однорядкове поле з обов’язковим видимим підписом `label`. Помилка через `error` і `errorMessage`, коли її показувати, вирішує форма. Багаторядкового тексту не підтримує: для нього `TextArea`.
 - `TextArea` (`components/TextArea.tsx`): багаторядкове поле з видимим підписом `label`, підказкою `hint`, лічильником при `maxLength` і помилкою `error` / `errorMessage`, як `TextField`.
-- `ProjectCard` (`components/ProjectCard.tsx`): картка роботи з `title`, `cover` (WebP 4:3 з `assets/projects/`), `href`, а також необов’язковими `meta` (тип роботи), `description` (одне речення) і `coverAlt`. Клікабельна вся картка, тому інших кнопок чи посилань усередину не додавай.
-- `Navigation` (`components/Navigation.tsx`): головне меню з поточним пунктом `active`; на вузькому екрані відкривається кнопкою. Назви й адреси пунктів задані в `navigationItems` (`components/navigationItems.ts`), змінюй лише там: з нього ж береться навігація футера. Логотипа й кнопки «Написати» в ньому немає.
+- `ProjectCard` (`components/ProjectCard.tsx`): картка роботи з `title`, `cover` (WebP 4:3 з `assets/projects/`), `href`, а також необов’язковими `meta` (тип роботи), `description` (одне речення), `tags` (теги) і `coverAlt`; `cover` може бути і `{ src, width, height }` для файлу з `public/`. Клікабельна вся картка, тому інших кнопок чи посилань усередину не додавай.
+- `Navigation` (`components/Navigation.tsx`): головне меню («Про мене», «Роботи», «Контакти») з поточним пунктом `active`, що активний і на вкладених адресах (`/work/...`); на вузькому екрані відкривається кнопкою. Назви й адреси пунктів задані в `navigationItems` (`components/navigationItems.ts`), змінюй лише там: з нього ж береться навігація футера. Логотипа й кнопки «Написати» в ньому немає.
 - `Footer` (`components/Footer.tsx`): компактний підвал з `id="footer"`: ім’я, навігація з `navigationItems`, кнопка «Написати», копірайт, «На початок» і профілі `channels` (Telegram, Behance; показуються лише передані, відкриваються в новій вкладці). Ставиться один раз, останнім на сторінці.
 
 Спільний вигляд `Button` і `LinkButton` задано в `components/buttonStyles.ts`, змінюй його там.
@@ -59,11 +59,11 @@
 Адмінка для колекції «Роботи». Версії зафіксовані: `@keystatic/core` 0.6.10, `@keystatic/next` 5.0.5, `@markdoc/markdoc` 0.4.0.
 
 - Конфіг: `keystatic.config.ts` (колекція `work`, підписи й підказки українською).
-- Записи: `src/content/work/{slug}/index.yaml` (YAML + поле `body` у Markdoc). Зображення: `public/images/work/{slug}/`, адреса `/images/work/...`. Keystatic сам додає slug до теки, буквальної теки `{slug}` не створюй.
+- Записи: `src/content/work/{slug}/index.mdoc` (Markdoc-файл: YAML-шапка + текст `body`). Зображення: `public/images/work/{slug}/`, адреса `/images/work/...`. Keystatic сам додає slug до теки, буквальної теки `{slug}` не створюй.
 - Поля: назва і slug (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), `role`, `year`, `order`, `tags`, `summary`, `cover` (WebP), `coverAlt`, `body` (alt зображень обов’язковий), `draft` (за замовчуванням `true`), `ogImage` (JPG/PNG), необов’язковий `figmaUrl`. Формат файлів зображень Keystatic не перевіряє: стеж за ним сама.
 - Адмінка: http://localhost:3000/keystatic після `npm run dev`. Локальний запис працює лише в development; у production адмінка показує 404, API `/api/keystatic/*` відповідає 404, секрети не потрібні.
 - Структура `app/`: сайт лежить у route group `app/(site)` (шапка, футер, сторінки), адмінка в `app/(admin)` зі своїм кореневим layout без шапки й футера. API: `app/api/keystatic/[...params]/route.ts`; обробник створюється під час запиту.
-- Сторінок з роботами на сайті ще немає: цей крок лише додає CMS.
+- Сайт читає записи через `createReader` (`lib/work.ts`): лише `draft: false`, за зростанням `order`. Сторінки: `/work` (список) і `/work/[slug]` (кейс, текст і зображення в порядку адмінки). Чернетка за прямою адресою дає 404. Опис: `docs/work.md`.
 
 ## Форма заявки
 
@@ -89,6 +89,7 @@
 
 - План сайту: `docs/plan.md`
 - Опис головної сторінки: `docs/homepage.md`
+- Опис сторінок «Роботи» (`/work`) і кейсів (`/work/[slug]`): `docs/work.md`
 - Опис сторінки «Про мене» (`/about`): `docs/about.md`
 - Опис сторінки «Контакти» (`/contact`): `docs/contact.md`
 - Спільний layout, шапка і футер: `docs/layout.md`

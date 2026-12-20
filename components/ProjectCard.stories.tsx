@@ -23,6 +23,7 @@ const meta = {
         "title",
         "meta",
         "description",
+        "tags",
         "cover",
         "coverAlt",
         "href",
@@ -47,6 +48,7 @@ const meta = {
     },
     meta: { control: "text" },
     description: { control: "text" },
+    tags: { control: "object" },
     coverAlt: { control: "text" },
     href: { control: "text" },
     linkLabel: { control: "text" },
@@ -57,6 +59,7 @@ const meta = {
     meta: "Лендинг · навчальний проєкт",
     description:
       "Як із брифу й аналізу аудиторії (20–45 років, шукають авторський букет у подарунок) народжується структура посадкової сторінки.",
+    tags: ["Лендинг", "UX/UI", "Навчальний проєкт"],
     cover: "Лендинг для флориста" as unknown as StaticImageData,
     coverAlt: "Макет першого екрана лендингу флориста на тлі рожевих півоній",
     href: "/projects/florist",

@@ -5,7 +5,7 @@ import { useId } from "react";
 export type ProjectCardProps = {
   /** Назва роботи. */
   title: string;
-  /** Обкладинка: імпортований файл з `assets/`. */
+  /** Обкладинка: імпортований файл з `assets/` або `{ src, width, height }` для файлу з `public/`. */
   cover: StaticImageData;
   /** Опис обкладинки. Порожній, якщо вона лише прикраса поруч із назвою. */
   coverAlt?: string;
@@ -13,6 +13,8 @@ export type ProjectCardProps = {
   meta?: string;
   /** Одне речення про задачу проєкту під назвою. */
   description?: string;
+  /** Короткі позначки під описом: тип сайту, ніша, інструмент. */
+  tags?: readonly string[];
   /** Адреса проєкту. */
   href: string;
   /** Напис посилання. */
@@ -26,6 +28,7 @@ export function ProjectCard({
   coverAlt = "",
   meta,
   description,
+  tags,
   href,
   linkLabel = "Переглянути проєкт",
 }: ProjectCardProps) {
@@ -52,6 +55,18 @@ export function ProjectCard({
           {title}
         </h3>
         {description && <p className="text-body">{description}</p>}
+        {tags && tags.length > 0 && (
+          <ul aria-label="Теги" className="flex flex-wrap gap-2 pt-2">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-control border border-line bg-canvas px-3 text-caption text-ink-muted"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
         {/* ::after розтягує посилання на всю картку, тож клікабельна вона вся,
             а контур фокуса обводить картку. */}
         <Link
