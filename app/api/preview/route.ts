@@ -1,6 +1,6 @@
 import { draftMode } from "next/headers";
 import { connection } from "next/server";
-import { canPreviewDrafts } from "@/lib/preview-auth";
+import { checkPreviewAccess } from "@/lib/preview-auth";
 import { getDraftWork, slugPattern } from "@/lib/work";
 
 // Вхід у превʼю чернетки. Адмінка Keystatic веде сюди з кнопки «Preview» запису
@@ -13,10 +13,17 @@ export async function GET(request: Request) {
   const slug = new URL(request.url).searchParams.get("slug") ?? "";
 
   // Однакова відповідь для всіх відмов, щоб не підказувати, які чернетки існують.
-  const denied = () => new Response("Not found", { status: 404, headers: noStore });
+  // Заголовок лише з кодом етапу перевірки доступу (не про чернетки й без даних).
+  const denied = (reason?: string) =>
+    new Response("Not found", {
+      status: 404,
+      headers: reason ? { ...noStore, "x-preview-denied": reason } : noStore,
+    });
 
-  if (!slugPattern.test(slug) || !(await canPreviewDrafts())) return denied();
-  if (!(await getDraftWork(slug))) return denied();
+  if (!slugPattern.test(slug)) return denied();
+  const access = await checkPreviewAccess();
+  if (access !== "ok") return denied(access);
+  if (!(await getDraftWork(slug))) return denied("entry");
 
   (await draftMode()).enable();
   return new Response(null, {

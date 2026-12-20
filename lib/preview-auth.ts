@@ -19,11 +19,25 @@ const accessTokenCookie = "keystatic-gh-access-token";
 
 type GitHubRepo = {
   full_name?: string;
-  owner?: { login?: string };
-  permissions?: { admin?: boolean; push?: boolean };
+  owner?: { login?: string; type?: string };
+  permissions?: { admin?: boolean; push?: boolean; maintain?: boolean };
 };
 
-async function github<T>(path: string, token: string): Promise<T | null> {
+export type PreviewCheck = "ok" | Exclude<Stage, never>;
+type Stage = "no-cookie" | "bad-cookie" | "user" | "repo" | "owner" | "permission";
+
+// Лише код етапу й HTTP-статус GitHub, без токена, логіна чи змісту. Видно в логах Vercel.
+function deny(stage: Stage, status?: number): Stage {
+  if (stage !== "no-cookie") {
+    console.warn(`[preview] denied at ${stage}${status ? ` (github ${status})` : ""}`);
+  }
+  return stage;
+}
+
+async function github<T>(
+  path: string,
+  token: string,
+): Promise<{ status: number; data: T | null }> {
   try {
     const response = await fetch(`https://api.github.com${path}`, {
       headers: {
@@ -35,38 +49,55 @@ async function github<T>(path: string, token: string): Promise<T | null> {
       cache: "no-store", // приватна відповідь, у кеш не потрапляє
       signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return null;
-    return (await response.json()) as T;
+    return {
+      status: response.status,
+      data: response.ok ? ((await response.json()) as T) : null,
+    };
   } catch {
-    return null;
+    return { status: 0, data: null };
   }
 }
 
 /**
- * Чи має поточний відвідувач право бачити чернетки: це власник репозиторію сайту
- * (або акаунт із правом запису в нього), що увійшов в адмінку Keystatic через GitHub.
- * Без сесії, з недійсним токеном чи без доступу до репозиторію — `false`.
+ * Чи має поточний відвідувач право бачити чернетки.
+ *
+ * Особу підтверджує GitHub: `GET /user` з токеном сесії Keystatic дає логін. Репозиторій
+ * сайту належить особистому акаунту, тож дозволено лише тому, чий логін збігається з
+ * власником репозиторію, а сам токен має читати цей репозиторій (GitHub App-токен
+ * користувача обмежений встановленням App на ньому). Поле `permissions` у відповіді
+ * для токенів App буває відсутнє, тому воно не обовʼязкове; якщо є, то має дозволяти запис.
+ * Без сесії, з недійсним токеном або чужим акаунтом — `false`.
  */
 export async function canPreviewDrafts(): Promise<boolean> {
+  return (await checkPreviewAccess()) === "ok";
+}
+
+/** Те саме, але з кодом етапу відмови (без чутливих даних) для діагностики. */
+export async function checkPreviewAccess(): Promise<PreviewCheck> {
   // Локальна розробка без GitHub: адмінка й так відкрита без входу (`storage: local`).
-  if (!repo) return process.env.NODE_ENV === "development";
+  if (!repo) return process.env.NODE_ENV === "development" ? "ok" : "no-cookie";
 
   const token = (await cookies()).get(accessTokenCookie)?.value;
+  if (!token) return deny("no-cookie");
   // Токен лише в розумних межах довжини й без пробілів, щоб не пересилати сміття.
-  if (!token || token.length > 512 || /\s/.test(token)) return false;
+  if (token.length > 512 || /\s/.test(token)) return deny("bad-cookie");
 
   const [user, repository] = await Promise.all([
     github<{ login?: string }>("/user", token),
     github<GitHubRepo>(`/repos/${repo}`, token),
   ]);
-  if (!user?.login || !repository) return false;
+  if (!user.data?.login) return deny("user", user.status);
+  if (!repository.data) return deny("repo", repository.status);
 
-  // Саме цей репозиторій, і користувач — його власник з правом запису.
-  const sameRepo = repository.full_name?.toLowerCase() === repo.toLowerCase();
+  const { full_name, owner, permissions } = repository.data;
+  const sameRepo = full_name?.toLowerCase() === repo.toLowerCase();
   const isOwner =
-    repository.owner?.login?.toLowerCase() === user.login.toLowerCase();
-  const canWrite = Boolean(
-    repository.permissions?.push || repository.permissions?.admin,
-  );
-  return sameRepo && isOwner && canWrite;
+    owner?.type === "User" &&
+    owner.login?.toLowerCase() === user.data.login.toLowerCase();
+  if (!sameRepo || !isOwner) return deny("owner");
+
+  if (permissions && !(permissions.admin || permissions.maintain || permissions.push)) {
+    return deny("permission");
+  }
+  return "ok";
 }
