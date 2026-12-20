@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { channels } from "../channels";
-import { ContactForm } from "../contact-form";
+import { channels } from "@/app/channels";
+import { ContactForm } from "@/app/contact-form";
 import { CopyEmail } from "./copy-email";
 import { faq } from "./faq";
 

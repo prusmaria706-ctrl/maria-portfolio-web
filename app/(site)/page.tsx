@@ -5,9 +5,9 @@ import lineAccent from "@/assets/line-accent.svg";
 import lineInk from "@/assets/line-ink.svg";
 import star from "@/assets/star.svg";
 import { LinkButton } from "@/components/LinkButton";
-import { AboutSection } from "./about-section";
-import { ContactsSection } from "./contacts-section";
-import { ProjectsSection } from "./projects-section";
+import { AboutSection } from "@/app/about-section";
+import { ContactsSection } from "@/app/contacts-section";
+import { ProjectsSection } from "@/app/projects-section";
 
 export default function Home() {
   // main з contents: секції стають рядками сітки body (app/layout.tsx), тож перший екран займає і рядок шапки.

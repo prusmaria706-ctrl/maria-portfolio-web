@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { channels } from "./channels";
-import { manrope, playfair } from "./fonts";
-import { SiteHeader } from "./site-header";
-import "./globals.css";
+import { channels } from "@/app/channels";
+import { manrope, playfair } from "@/app/fonts";
+import { SiteHeader } from "@/app/site-header";
+import "@/app/globals.css";
 
 export const metadata: Metadata = {
   title: "Марія Прус — UX/UI Designer",

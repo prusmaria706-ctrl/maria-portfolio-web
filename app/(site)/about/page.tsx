@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import portrait from "@/assets/hero-portrait.png";
 import { LinkButton } from "@/components/LinkButton";
-import { steps } from "../steps";
+import { steps } from "@/app/steps";
 
 export const metadata: Metadata = {
   title: "Про мене — Марія Прус",

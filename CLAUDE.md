@@ -54,6 +54,17 @@
 
 Спільний вигляд `Button` і `LinkButton` задано в `components/buttonStyles.ts`, змінюй його там.
 
+## CMS (Keystatic)
+
+Адмінка для колекції «Роботи». Версії зафіксовані: `@keystatic/core` 0.6.10, `@keystatic/next` 5.0.5, `@markdoc/markdoc` 0.4.0.
+
+- Конфіг: `keystatic.config.ts` (колекція `work`, підписи й підказки українською).
+- Записи: `src/content/work/{slug}/index.yaml` (YAML + поле `body` у Markdoc). Зображення: `public/images/work/{slug}/`, адреса `/images/work/...`. Keystatic сам додає slug до теки, буквальної теки `{slug}` не створюй.
+- Поля: назва і slug (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), `role`, `year`, `order`, `tags`, `summary`, `cover` (WebP), `coverAlt`, `body` (alt зображень обов’язковий), `draft` (за замовчуванням `true`), `ogImage` (JPG/PNG), необов’язковий `figmaUrl`. Формат файлів зображень Keystatic не перевіряє: стеж за ним сама.
+- Адмінка: http://localhost:3000/keystatic після `npm run dev`. Локальний запис працює лише в development; у production адмінка показує 404, API `/api/keystatic/*` відповідає 404, секрети не потрібні.
+- Структура `app/`: сайт лежить у route group `app/(site)` (шапка, футер, сторінки), адмінка в `app/(admin)` зі своїм кореневим layout без шапки й футера. API: `app/api/keystatic/[...params]/route.ts`; обробник створюється під час запиту.
+- Сторінок з роботами на сайті ще немає: цей крок лише додає CMS.
+
 ## Форма заявки
 
 Секція `#contacts`: `app/contacts-section.tsx`, форма `app/contact-form.tsx`. Повний опис, тексти й поведінка: `docs/homepage.md`, розділи 5.1–5.3.
