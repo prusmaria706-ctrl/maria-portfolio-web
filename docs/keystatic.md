@@ -27,8 +27,8 @@ npm ci
 npm run dev:github
 ```
 
-3. Відкрий http://localhost:3000/keystatic. Без ключів з’явиться екран налаштування GitHub: натисни створення GitHub App саме тут, у майстрі Keystatic (не вручну на github.com).
-4. У майстрі вкажи адрес сайту `https://maria-portfolio-web.vercel.app`, щоб у App потрапив адрес повернення:
+3. Відкрий http://localhost:3000/keystatic/setup (Keystatic сам перенаправить на 127.0.0.1:3000, це нормально). Побачиш «Keystatic Setup» з кнопкою **Create GitHub App**: створюй App саме тут, у майстрі (не вручну на github.com). Якщо екран білий, зупини сервер і запусти `npm run dev:github` знову: потрібен `allowedDevOrigins` з `next.config.ts`.
+4. У полі **Deployed App URL** вкажи `https://maria-portfolio-web.vercel.app` (поле організації лиши порожнім), щоб у App потрапив адрес повернення:
    `https://maria-portfolio-web.vercel.app/api/keystatic/github/oauth/callback`
    (збігається з пакетом: `{origin}/api/keystatic/github/oauth/callback`; локальний `http://127.0.0.1/...` майстер додає сам).
 5. На сторінці GitHub у доступі до App вибери **Only select repositories** і познач лише `maria-portfolio-web`. Підтверди створення й встановлення.
@@ -49,4 +49,5 @@ npm run dev:github
 
 - Значення секретів не друкуй у чат, логи, скриншоти й коміти.
 - Без трьох секретів production-адмінка недоступна (404): це очікувано.
+- `next.config.ts`: `allowedDevOrigins` (лише `127.0.0.1` і `localhost`) потрібен у dev, бо Keystatic відкриває адмінку на 127.0.0.1, а Next блокував звідти `/_next/hmr`, і сторінка лишалась порожньою. На production не впливає.
 - Локальний запис без GitHub, як і раніше, `npm run dev`.
