@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:github": "NEXT_PUBLIC_KEYSTATIC_STORAGE=github next dev",
     "build": "npm run build-storybook && next build",
     "start": "next start",
     "lint": "eslint",

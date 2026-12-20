@@ -1,13 +1,17 @@
 import { collection, config, fields } from "@keystatic/core";
 
-// Локальний режим лише в розробці (`npm run dev`). У production запис у файли
-// вимкнено, а адмінка й API закриті (див. app/(admin) та app/api/keystatic).
-const isDevelopment = process.env.NODE_ENV === "development";
+// Сховище: у production завжди GitHub (єдиний репозиторій). У розробці за
+// замовчуванням локальні файли; щоб створити GitHub App майстром Keystatic
+// або перевірити режим GitHub, запускай `npm run dev:github`
+// (NEXT_PUBLIC_KEYSTATIC_STORAGE=github; змінна публічна, бо конфіг працює і в браузері).
+const useGitHub =
+  process.env.NODE_ENV !== "development" ||
+  process.env.NEXT_PUBLIC_KEYSTATIC_STORAGE === "github";
 
 export default config({
-  storage: isDevelopment
-    ? { kind: "local" }
-    : { kind: "github", repo: "prusmaria706-ctrl/maria-portfolio-web" },
+  storage: useGitHub
+    ? { kind: "github", repo: "prusmaria706-ctrl/maria-portfolio-web" }
+    : { kind: "local" },
   ui: {
     brand: { name: "Марія Прус — Роботи" },
   },

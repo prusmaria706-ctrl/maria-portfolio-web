@@ -1,12 +1,14 @@
 import { makeRouteHandler } from "@keystatic/next/route-handler";
 import { connection } from "next/server";
+import { isAdminAvailable } from "@/lib/keystatic-env";
 import config from "../../../../keystatic.config";
 
-// Обробник створюється під час запиту, не на етапі збірки. Локальний запис
-// у файли дозволений лише в розробці: у production API відповідає 404.
+// Обробник створюється під час запиту, не на етапі збірки, тож збірка не
+// потребує секретів. У production без трьох секретів API відповідає 404:
+// ні запису, ні анонімного налаштування (створення GitHub App) там немає.
 async function handle(method: "GET" | "POST", request: Request) {
   await connection();
-  if (process.env.NODE_ENV !== "development") {
+  if (!isAdminAvailable()) {
     return new Response("Not found", { status: 404 });
   }
   return makeRouteHandler({ config })[method](request);

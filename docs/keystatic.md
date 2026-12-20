@@ -1,0 +1,52 @@
+# Keystatic: режим GitHub (production)
+
+Адмінка на сайті пише записи прямо в репозиторій `prusmaria706-ctrl/maria-portfolio-web` через GitHub App. App створюється один раз майстром Keystatic на твоєму Mac; секрети в чат і в git не потрапляють.
+
+## Як це працює в коді
+
+- `keystatic.config.ts`: у production сховище завжди `github` (єдиний репозиторій). У `npm run dev` за замовчуванням `local`; `npm run dev:github` вмикає режим GitHub (`NEXT_PUBLIC_KEYSTATIC_STORAGE=github`).
+- Адмінка `/keystatic` і API `/api/keystatic/*` у production відповідають 404, поки не задані всі три секрети: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (`lib/keystatic-env.ts`). Тому без секретів ні запису, ні анонімного створення App.
+- Створення App (`github/created-app`) пакет дозволяє лише в development.
+- Збірка й публічні сторінки секретів не потребують: обробник створюється під час запиту.
+- Майстер дописує ключі у файл `.env` у корені (він у `.gitignore`). Не відкривай його, не показуй і не коміть.
+
+## Послідовність команд (Mac)
+
+1. Підтягни зміни й залежності:
+
+```bash
+cd ~/maria-portfolio-web
+git checkout main
+git pull origin main
+npm ci
+```
+
+2. Запусти локальну адмінку в режимі GitHub:
+
+```bash
+npm run dev:github
+```
+
+3. Відкрий http://localhost:3000/keystatic. Без ключів з’явиться екран налаштування GitHub: натисни створення GitHub App саме тут, у майстрі Keystatic (не вручну на github.com).
+4. У майстрі вкажи адрес сайту `https://maria-portfolio-web.vercel.app`, щоб у App потрапив адрес повернення:
+   `https://maria-portfolio-web.vercel.app/api/keystatic/github/oauth/callback`
+   (збігається з пакетом: `{origin}/api/keystatic/github/oauth/callback`; локальний `http://127.0.0.1/...` майстер додає сам).
+5. На сторінці GitHub у доступі до App вибери **Only select repositories** і познач лише `maria-portfolio-web`. Підтверди створення й встановлення.
+6. Після повернення в Keystatic майстер сам допише в `.env` чотири змінні. Зупини сервер (`Ctrl+C`) і знову запусти `npm run dev:github`, щоб перевірити вхід.
+7. У Vercel (Project → Settings → Environment Variables, середовище Production) додай чотири змінні, значення скопіюй із `.env` локально, нікуди їх не вставляючи й не показуючи:
+
+| Назва | Тип у Vercel |
+| --- | --- |
+| `KEYSTATIC_GITHUB_CLIENT_ID` | Plain |
+| `KEYSTATIC_GITHUB_CLIENT_SECRET` | **Secret** (Sensitive) |
+| `KEYSTATIC_SECRET` | **Secret** (Sensitive) |
+| `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` | Plain (це не секрет, а назва App) |
+
+8. Зроби **Redeploy** останнього деплою (Deployments → ⋯ → Redeploy), бо `NEXT_PUBLIC_…` потрапляє в збірку.
+9. Відкрий https://maria-portfolio-web.vercel.app/keystatic і увійди через GitHub.
+
+## Правила
+
+- Значення секретів не друкуй у чат, логи, скриншоти й коміти.
+- Без трьох секретів production-адмінка недоступна (404): це очікувано.
+- Локальний запис без GitHub, як і раніше, `npm run dev`.
