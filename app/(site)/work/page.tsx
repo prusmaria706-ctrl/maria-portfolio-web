@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { WorkGrid } from "@/app/work-card";
 import { getPublishedWorks } from "@/lib/work";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Роботи — Марія Прус, UX/UI дизайнерка",
+  ogTitle: "Роботи Марії Прус: кейси UX/UI дизайну",
+  description:
+    "Кейси UX/UI дизайнерки Марії Прус: задача, процес і результат кожної роботи.",
+  path: "/work",
+});
 
 // Список робіт з CMS: лише опубліковані, за зростанням `order`. Опис: docs/work.md.
 export default async function WorkPage() {

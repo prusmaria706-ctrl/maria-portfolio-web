@@ -3,12 +3,19 @@ import { Footer } from "@/components/Footer";
 import { channels } from "@/app/channels";
 import { manrope, playfair } from "@/app/fonts";
 import { SiteHeader } from "@/app/site-header";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import "@/app/globals.css";
 
+// Запасні метадані для сторінок без власних; кожна сторінка задає свої через pageMetadata.
 export const metadata: Metadata = {
-  title: "Марія Прус — UX/UI Designer",
-  description:
-    "Проєктую лендинги та вебсайти для малого бізнесу, щоб відвідувачі швидко розуміли пропозицію і залишали заявку чи запис.",
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata({
+    title: "Марія Прус — UX/UI дизайнерка",
+    ogTitle: "Марія Прус — UX/UI дизайнерка",
+    description:
+      "Проєктую лендинги та вебсайти для малого бізнесу, щоб відвідувачі швидко розуміли пропозицію і залишали заявку чи запис.",
+    path: "/",
+  }),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

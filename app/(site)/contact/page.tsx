@@ -3,12 +3,15 @@ import { channels } from "@/app/channels";
 import { ContactForm } from "@/app/contact-form";
 import { CopyEmail } from "./copy-email";
 import { faq } from "./faq";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Контакти — Марія Прус",
+export const metadata: Metadata = pageMetadata({
+  title: "Контакти — Марія Прус, UX/UI дизайнерка",
+  ogTitle: "Напишіть Марії Прус",
   description:
     "Напишіть Марії Прус: пошта, Telegram, Behance або форма на сайті. Відповіді на часті запитання про початок роботи.",
-};
+  path: "/contact",
+});
 
 const container = "mx-auto max-w-content px-8";
 const column = "mx-auto w-full max-w-2xl";

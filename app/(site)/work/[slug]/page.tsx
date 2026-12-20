@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,11 +10,36 @@ import {
   getPublishedWork,
   getPublishedWorks,
 } from "@/lib/work";
+import { defaultOgImage, pageMetadata } from "@/lib/seo";
 import { CaseBody } from "./case-body";
 
 // Збірка створює сторінки лише опублікованих кейсів. Чернетка й невідома адреса дають 404.
 export async function generateStaticParams() {
   return (await getPublishedSlugs()).map((slug) => ({ slug }));
+}
+
+// Назва кейсу в title, короткий опис у description, власна OG-картинка з CMS.
+export async function generateMetadata({
+  params,
+}: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const work = await getPublishedWork(slug);
+  if (!work) return {};
+  const { summary } = work;
+  return pageMetadata({
+    title: `${summary.title} — Марія Прус`,
+    ogTitle: summary.title,
+    description: summary.summary,
+    path: `/work/${slug}`,
+    image: summary.ogImage
+      ? {
+          url: summary.ogImage,
+          width: 1200,
+          height: 630,
+          alt: summary.coverAlt,
+        }
+      : defaultOgImage,
+  });
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {

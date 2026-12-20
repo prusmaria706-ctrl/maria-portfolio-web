@@ -3,12 +3,15 @@ import Image from "next/image";
 import portrait from "@/assets/hero-portrait.png";
 import { LinkButton } from "@/components/LinkButton";
 import { steps } from "@/app/steps";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Про мене — Марія Прус",
+export const metadata: Metadata = pageMetadata({
+  title: "Про мене — Марія Прус, UX/UI дизайнерка",
+  ogTitle: "Про мене: досвід і підхід Марії Прус",
   description:
     "Марія Прус, UX/UI дизайнерка: досвід, підхід до роботи та факти про проєкти.",
-};
+  path: "/about",
+});
 
 const experience = [
   {

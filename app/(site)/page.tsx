@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import grid from "@/assets/hero-grid.svg";
 import portrait from "@/assets/hero-portrait.png";
@@ -8,6 +9,15 @@ import { LinkButton } from "@/components/LinkButton";
 import { AboutSection } from "@/app/about-section";
 import { ContactsSection } from "@/app/contacts-section";
 import { ProjectsSection } from "@/app/projects-section";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Марія Прус — UX/UI дизайнерка, лендинги й вебсайти для малого бізнесу",
+  ogTitle: "Марія Прус — дизайн, що відчуває",
+  description:
+    "Проєктую лендинги та вебсайти для малого бізнесу, щоб відвідувачі швидко розуміли пропозицію і залишали заявку чи запис.",
+  path: "/",
+});
 
 export default function Home() {
   // main з contents: секції стають рядками сітки body (app/layout.tsx), тож перший екран займає і рядок шапки.

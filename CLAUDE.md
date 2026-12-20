@@ -65,6 +65,12 @@
 - Структура `app/`: сайт лежить у route group `app/(site)` (шапка, футер, сторінки), адмінка в `app/(admin)` зі своїм кореневим layout без шапки й футера. API: `app/api/keystatic/[...params]/route.ts`; обробник створюється під час запиту.
 - Сайт читає записи через `createReader` (`lib/work.ts`): лише `draft: false`, за зростанням `order`. Сторінки: `/work` (список) і `/work/[slug]` (кейс, текст і зображення в порядку адмінки). Чернетка за прямою адресою дає 404. Опис: `docs/work.md`.
 
+## SEO
+
+- Метадані: `lib/seo.ts` (`pageMetadata`, `siteUrl`, `defaultOgImage`). Кожна сторінка має власні `title`, `og:title`, `description`, canonical. `metadataBase` — `https://maria-portfolio-web.vercel.app` (`app/(site)/layout.tsx`).
+- Кейс: `generateMetadata` бере `title` з назви, `description` з короткого опису, OG-картинку з поля `ogImage` (запасна — спільна). Чернетка метаданих не віддає.
+- Спільна OG-картинка: `public/og-default.jpg`, 1200×630, з портрета й текстів головної.
+
 ## Форма заявки
 
 Секція `#contacts`: `app/contacts-section.tsx`, форма `app/contact-form.tsx`. Повний опис, тексти й поведінка: `docs/homepage.md`, розділи 5.1–5.3.

@@ -24,3 +24,7 @@
 ## Навігація
 
 Пункт «Роботи» (`/work`) у шапці й футері; активний на `/work` і `/work/...` (`aria-current="page"`).
+
+## SEO
+
+`title` і `og:title` окремі на `/`, `/about`, `/contact`, `/work`. На кейсі `title` — «{назва} — Марія Прус», `description` — короткий опис, `og:image` — поле `ogImage` з CMS (JPG/PNG 1200×630), запасне — `public/og-default.jpg`. Код: `lib/seo.ts`.
