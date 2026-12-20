@@ -51,3 +51,12 @@ npm run dev:github
 - Без трьох секретів production-адмінка недоступна (404): це очікувано.
 - `next.config.ts`: `allowedDevOrigins` (лише `127.0.0.1` і `localhost`) потрібен у dev, бо Keystatic відкриває адмінку на 127.0.0.1, а Next блокував звідти `/_next/hmr`, і сторінка лишалась порожньою. На production не впливає.
 - Локальний запис без GitHub, як і раніше, `npm run dev`.
+
+## Превʼю чернеток
+
+- У записі колекції «Роботи» кнопка **Preview** (`previewUrl` у `keystatic.config.ts`) веде на `/api/preview?slug={slug}` (`app/api/preview/route.ts`).
+- Обробник бере cookie `keystatic-gh-access-token` (її ставить вхід в адмінку через GitHub App) і питає GitHub: токен дійсний, користувач — власник `prusmaria706-ctrl/maria-portfolio-web` і має право запису (`lib/preview-auth.ts`). Лише тоді вмикається Next draft mode і відбувається редирект на `/work/{slug}`. Нових змінних Vercel не потрібно; токен ніде не зберігається й не логується.
+- Сторінка кейса при кожному запиті у draft mode ще раз перевіряє GitHub-сесію: cookie draft mode сама нічого не доводить. Без сесії чернетка дає 404.
+- У превʼю: плашка «Превʼю чернетки» з кнопкою «Вийти з превʼю» (POST `/api/preview/exit`), `noindex, nofollow`, без кешу. У списку `/work`, «Інших роботах» і публічних метаданих чернеток немає.
+- Превʼю читає файли з останнього деплою: після збереження в адмінці зачекай, поки Vercel збере новий деплой.
+- У `npm run dev` без GitHub-режиму (`storage: local`) превʼю відкрите, як і адмінка; з `npm run dev:github` потрібна справжня сесія.

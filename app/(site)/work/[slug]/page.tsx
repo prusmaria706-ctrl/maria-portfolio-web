@@ -1,21 +1,35 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
+import { PreviewBanner } from "@/app/preview-banner";
 import { WorkGrid } from "@/app/work-card";
 import { LinkButton } from "@/components/LinkButton";
+import { canPreviewDrafts } from "@/lib/preview-auth";
 import {
   coverSize,
-  getPublishedSlugs,
+  getAllSlugs,
+  getDraftWork,
   getPublishedWork,
   getPublishedWorks,
 } from "@/lib/work";
 import { defaultOgImage, pageMetadata } from "@/lib/seo";
 import { CaseBody } from "./case-body";
 
-// Збірка створює сторінки лише опублікованих кейсів. Чернетка й невідома адреса дають 404.
+// Збірка знає всі адреси записів, зокрема чернеток: їхній 404 готується заздалегідь, тож
+// перший відвідувач теж отримує справжній статус 404, а не 200. Зміст чернеток публічно не видно.
 export async function generateStaticParams() {
-  return (await getPublishedSlugs()).map((slug) => ({ slug }));
+  return (await getAllSlugs()).map((slug) => ({ slug }));
+}
+
+// Превʼю чернетки: лише коли увімкнено draft mode І GitHub-сесія Keystatic досі підтверджує
+// доступ до репозиторію (cookie draft mode сама нічого не доводить). Лише для адреси,
+// якої немає серед опублікованих; так публічна відповідь для чернетки лишається 404.
+async function getPreviewWork(slug: string) {
+  if (!(await draftMode()).isEnabled) return null;
+  if (!(await canPreviewDrafts())) return null;
+  return getDraftWork(slug);
 }
 
 // Назва кейсу в title, короткий опис у description, власна OG-картинка з CMS.
@@ -24,7 +38,14 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const work = await getPublishedWork(slug);
-  if (!work) return {};
+  if (!work) {
+    // Чернетка: у метаданих нічого з її змісту й заборона індексації.
+    if (!(await getPreviewWork(slug))) return {};
+    return {
+      title: { absolute: "Превʼю чернетки — Марія Прус" },
+      robots: { index: false, follow: false, nocache: true },
+    };
+  }
   const { summary } = work;
   return pageMetadata({
     title: `${summary.title} — Марія Прус`,
@@ -44,16 +65,20 @@ export async function generateMetadata({
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const work = await getPublishedWork(slug);
+  const published = await getPublishedWork(slug);
+  const work = published ?? (await getPreviewWork(slug));
   if (!work) notFound();
+  const isPreview = !published;
 
   const { summary } = work;
+  // «Інші роботи» — завжди лише опубліковані, чернетки там не з’являються.
   const others = (await getPublishedWorks()).filter(
     (item) => item.slug !== slug,
   );
 
   return (
     <main className="flex-1">
+      {isPreview && <PreviewBanner />}
       <article aria-labelledby="case-title">
         <header className="bg-linear-to-b from-canvas to-surface py-section">
           <div className="mx-auto flex max-w-content flex-col gap-8 px-8">

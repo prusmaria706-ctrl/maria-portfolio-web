@@ -55,14 +55,38 @@ export async function getPublishedSlugs() {
   return (await getPublishedWorks()).map((work) => work.slug);
 }
 
+/** Не віддаємо шляхи на кшталт `../`: slug у CMS лише латиниця, цифри й дефіси. */
+export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * Усі адреси записів, зокрема чернеток: лише для `generateStaticParams`, щоб невідомі
+ * адреси одразу давали справжній 404. Назви й зміст чернеток звідси не видно.
+ */
+export async function getAllSlugs() {
+  "use cache";
+  workCacheLife();
+  return reader.collections.work.list();
+}
+
 /** Кейс з форматованим текстом. Чернетка й невідомий slug дають `null`. */
 export async function getPublishedWork(slug: string) {
   "use cache";
   workCacheLife();
-  // Не віддаємо шляхи на кшталт `../`: slug у CMS лише латиниця, цифри й дефіси.
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+  return readWork(slug, false);
+}
+
+/**
+ * Чернетка для превʼю. БЕЗ кешу (приватні дані). Викликати лише після
+ * `canPreviewDrafts()`; повертає запис незалежно від `draft`.
+ */
+export async function getDraftWork(slug: string) {
+  return readWork(slug, true);
+}
+
+async function readWork(slug: string, includeDraft: boolean) {
+  if (!slugPattern.test(slug)) return null;
   const entry = await reader.collections.work.read(slug);
-  if (!entry || entry.draft || !entry.cover) return null;
+  if (!entry || (entry.draft && !includeDraft) || !entry.cover) return null;
   const { node } = await entry.body();
   return {
     summary: {

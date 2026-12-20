@@ -23,6 +23,9 @@ export default config({
       format: { data: "yaml", contentField: "body" },
       entryLayout: "content",
       columns: ["title", "year", "order", "draft"],
+      // Кнопка «Preview» у записі веде в безпечне превʼю чернетки (app/api/preview/route.ts):
+      // доступ дає лише справжня GitHub-сесія власника репозиторію.
+      previewUrl: "/api/preview?slug={slug}",
       schema: {
         title: fields.slug({
           name: {
