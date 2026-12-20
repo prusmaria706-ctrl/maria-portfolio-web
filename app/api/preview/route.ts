@@ -15,7 +15,8 @@ export async function GET(request: Request) {
   // Однакова відповідь для всіх відмов, щоб не підказувати, які чернетки існують.
   // Заголовок лише з кодом етапу перевірки доступу (не про чернетки й без даних).
   const denied = (reason?: string) =>
-    new Response("Not found", {
+    // ТИМЧАСОВО: код етапу в тілі (без токенів, логінів і даних про чернетки), прибрати після тесту.
+    new Response(reason && reason !== "entry" ? `Not found [${reason}]` : "Not found", {
       status: 404,
       headers: reason ? { ...noStore, "x-preview-denied": reason } : noStore,
     });

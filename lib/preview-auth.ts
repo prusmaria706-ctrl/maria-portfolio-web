@@ -23,15 +23,15 @@ type GitHubRepo = {
   permissions?: { admin?: boolean; push?: boolean; maintain?: boolean };
 };
 
-export type PreviewCheck = "ok" | Exclude<Stage, never>;
+export type PreviewCheck = "ok" | `${Stage}${"" | `:${number}`}`;
 type Stage = "no-cookie" | "bad-cookie" | "user" | "repo" | "owner" | "permission";
 
 // Лише код етапу й HTTP-статус GitHub, без токена, логіна чи змісту. Видно в логах Vercel.
-function deny(stage: Stage, status?: number): Stage {
+function deny(stage: Stage, status?: number): PreviewCheck {
   if (stage !== "no-cookie") {
     console.warn(`[preview] denied at ${stage}${status ? ` (github ${status})` : ""}`);
   }
-  return stage;
+  return status ? `${stage}:${status}` : stage;
 }
 
 async function github<T>(
