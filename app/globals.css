@@ -121,6 +121,33 @@ html[data-motion]
   }
 }
 
+/* Crossfade між сторінками (ViewTransition у layout): лише прозорість, без руху й
+   масштабу. Шапка не блимає. */
+::view-transition-group(*) {
+  animation: none;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 250ms;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+#navigation {
+  view-transition-name: site-header;
+}
+
 /* На друк усе видиме, навіть те, до чого ще не прокрутили. */
 @media print {
   :is([data-reveal], [data-reveal-children] > *, [data-reveal-group] > *) {
