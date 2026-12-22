@@ -7,6 +7,7 @@
 - Next.js (App Router)
 - TypeScript
 - Tailwind v4
+- GSAP (`gsap`, `@gsap/react`) для анімацій. Skills агента: `.claude/skills/gsap-*`.
 
 ## Запуск
 
@@ -89,7 +90,11 @@
 
 ## Правила
 
-Заповнимо далі.
+### Анімації та рух
+
+- `prefers-reduced-motion: reduce`: дозволені лише зміни прозорості (fade і crossfade). Жодних `transform`, `scale`, зсувів і `reveal`.
+- Контент не ховай без JavaScript: серверна розмітка й CSS показують усе одразу. Початковий прихований стан задає лише скрипт, що його ж і покаже.
+- Адмінка `/keystatic` без руху: GSAP підключай тільки в `app/(site)`.
 
 ## Посилання
 
