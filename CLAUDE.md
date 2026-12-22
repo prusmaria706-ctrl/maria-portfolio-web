@@ -92,6 +92,8 @@
 
 ### Анімації та рух
 
+Перед будь-якою зміною руху читай skill `.claude/skills/portfolio-motion/SKILL.md`.
+
 - `prefers-reduced-motion: reduce`: дозволені лише зміни прозорості (fade і crossfade). Жодних `transform`, `scale`, зсувів і `reveal`.
 - Кожен hover/focus/active зі зсувом чи масштабом пиши з префіксом `motion-safe:`. `motion-reduce:transform-none` не скасовує `translate-*` і `scale-*` Tailwind v4.
 - Контент не ховай без JavaScript: серверна розмітка й CSS показують усе одразу. Початковий прихований стан задає лише скрипт, що його ж і покаже.
