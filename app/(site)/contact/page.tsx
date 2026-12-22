@@ -33,7 +33,7 @@ function Arrow() {
       strokeWidth="1.25"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none"
+      className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1 motion-reduce:transition-none"
     >
       <path d="M1 6h22M18 1l5 5-5 5" />
     </svg>

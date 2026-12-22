@@ -30,10 +30,10 @@ const icons = {
 
 // Посилання з тонким підкресленням, що виїжджає зліва при наведенні.
 const link =
-  "relative rounded-control text-body transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none";
+  "relative rounded-control text-body transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:bg-ink after:transition-[scale,opacity] after:duration-300 motion-safe:after:scale-x-0 motion-safe:hover:after:scale-x-100 motion-reduce:after:opacity-0 motion-reduce:hover:after:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-safe:focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:focus-visible:after:opacity-100";
 
 const arrowBase =
-  "transition-transform duration-300 ease-out motion-reduce:transition-none motion-reduce:transform-none";
+  "transition-transform duration-300 ease-out motion-reduce:transition-none";
 
 /** Компактний підвал у стилі шапки: ім’я, меню, «Написати», а під лінією копірайт і «На початок». */
 export function Footer({ channels = [] }: FooterProps) {
@@ -94,7 +94,7 @@ export function Footer({ channels = [] }: FooterProps) {
                       strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={`${arrowBase} group-hover:scale-110`}
+                      className={`${arrowBase} motion-safe:group-hover:scale-110`}
                     >
                       {icons[channel.icon]}
                     </svg>
@@ -110,7 +110,7 @@ export function Footer({ channels = [] }: FooterProps) {
                     strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className={`${arrowBase} group-hover:-translate-y-1 group-hover:translate-x-1`}
+                    className={`${arrowBase} motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1`}
                   >
                     <path d="M0.75 10.75L10.75 0.75M10.75 10.75V0.75H0.75" />
                   </svg>
@@ -135,7 +135,7 @@ export function Footer({ channels = [] }: FooterProps) {
                   strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={`${arrowBase} group-hover:-translate-y-1`}
+                  className={`${arrowBase} motion-safe:group-hover:-translate-y-1`}
                 >
                   <path d="M5.75 11V1M1 5.75 5.75 1 10.5 5.75" />
                 </svg>
