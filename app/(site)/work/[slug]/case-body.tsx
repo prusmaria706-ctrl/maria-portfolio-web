@@ -21,7 +21,23 @@ const config: Config = {
           node.transformChildren(config),
         ),
     },
-    paragraph: { ...Markdoc.nodes.paragraph, render: "CaseParagraph" },
+    paragraph: {
+      ...Markdoc.nodes.paragraph,
+      render: "CaseParagraph",
+      // Зображення дає <figure>, а він не може лежати в <p>: такий абзац віддаємо без обгортки,
+      // інакше React не проходить гідратацію й перемальовує сторінку.
+      transform: (node, config) => {
+        const children = node.transformChildren(config);
+        const hasImage = children.some(
+          (child) => Markdoc.Tag.isTag(child) && child.name === "CaseImage",
+        );
+        return new Markdoc.Tag(
+          hasImage ? "CaseDocument" : "CaseParagraph",
+          {},
+          children,
+        );
+      },
+    },
     list: { ...Markdoc.nodes.list, render: "CaseList" },
     item: { ...Markdoc.nodes.item, render: "li" },
     blockquote: { ...Markdoc.nodes.blockquote, render: "CaseQuote" },
