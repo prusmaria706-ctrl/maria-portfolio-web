@@ -37,14 +37,14 @@ export function ProjectCard({
   const isExternal = /^https?:\/\//.test(href);
 
   return (
-    <article className="group relative flex h-full flex-col gap-4 rounded-card border border-line bg-surface p-4 transition-[translate,border-color] duration-300 ease-out hover:border-ink motion-safe:hover:-translate-y-2">
+    <article className="group relative flex h-full flex-col gap-4 rounded-card border border-line bg-surface p-4 transition-[translate,border-color,background-color] duration-300 ease-out hover:border-ink has-focus-visible:border-ink active:border-accent active:bg-canvas motion-safe:hover:-translate-y-2 motion-safe:has-focus-visible:-translate-y-2 motion-safe:active:-translate-y-1">
       {/* Обкладинка збільшується в рамці: перекреслювати радіус не доводиться. */}
       <div className="overflow-hidden rounded-card">
         <Image
           src={cover}
           alt={coverAlt}
           sizes="(min-width: 1024px) 33vw, 100vw"
-          className="aspect-cover h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+          className="aspect-cover h-auto w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105"
         />
       </div>
       <div className="flex flex-1 flex-col items-start gap-2 font-body text-ink">
@@ -87,7 +87,7 @@ export function ProjectCard({
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"
+            className="transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 motion-safe:group-has-focus-visible:-translate-y-1 motion-safe:group-has-focus-visible:translate-x-1"
           >
             <path d="M0.75 10.75L10.75 0.75M10.75 10.75V0.75H0.75" />
           </svg>

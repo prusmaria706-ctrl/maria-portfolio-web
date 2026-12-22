@@ -57,7 +57,9 @@ export function TextArea({
   const state = disabled
     ? "cursor-not-allowed border-dashed border-ink-muted bg-transparent text-ink-muted"
     : `bg-surface text-ink ${
-        invalid ? "border-danger" : "border-ink-muted hover:border-ink"
+        invalid
+          ? "border-danger"
+          : "border-ink-muted hover:border-ink focus-visible:border-ink active:border-accent"
       }`;
 
   return (
@@ -82,7 +84,7 @@ export function TextArea({
             .filter(Boolean)
             .join(" ") || undefined
         }
-        className={`w-full resize-y rounded-card border px-6 py-3 text-body placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${state}`}
+        className={`w-full resize-y rounded-card border px-6 py-3 text-body transition-[border-color,background-color] duration-200 ease-out placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${state}`}
       />
       {(hint || maxLength !== undefined) && (
         <div className="flex items-start justify-between gap-4 text-caption text-ink-muted">

@@ -23,6 +23,7 @@ import * as ButtonStories from "./Button.stories";
 - **default**: primary — `bg-ink`, `text-canvas`; secondary — `border-ink-muted`, `text-ink`.
 - **hover**: primary — `bg-accent`, `text-ink`; secondary — `bg-surface`, `border-ink`.
 - **focus** (з клавіатури): контур `ink` з відступом від кнопки.
+- **focus-visible** також міняє фон, як hover; **active**: primary — `bg-surface`, secondary — `bg-line`, легке натискання (`scale` 95%, без руху при `prefers-reduced-motion`). Контур фокуса з’являється одразу, кольори — за 200 мс.
 - **disabled**: primary — `bg-ink-muted`; secondary — пунктирна обводка, `text-ink-muted`. Під кнопкою є пояснення.
 
 Вимкнена кнопка отримує `aria-disabled`, а не атрибут `disabled`: до неї можна дійти клавішею Tab,
