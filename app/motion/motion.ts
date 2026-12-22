@@ -5,12 +5,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Рух сайту: послідовний вхід першого екрана та разова поява елементів при прокрутці.
 // Розмітка: data-intro / data-intro-children (перший екран), data-intro="move" (лише зсув,
 // без прозорості: великі тексти й фото, за якими рахується LCP), data-reveal /
-// data-reveal-children (при прокрутці), data-no-reveal (пропустити дитину).
+// data-reveal-children (при прокрутці), data-reveal-group (діти з’являються разом,
+// черзі, щойно сітка входить в екран), data-no-reveal (пропустити дитину).
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const INTRO = "[data-intro], [data-intro-children] > *";
 const REVEAL =
-  "[data-reveal], [data-reveal-children] > :not([data-no-reveal])";
+  "[data-reveal], [data-reveal-children] > :not([data-no-reveal]), [data-reveal-group] > *";
 
 const DURATION = 0.5;
 const STAGGER = 0.08;
@@ -35,11 +36,12 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
       reduce: "(prefers-reduced-motion: reduce)",
     },
     (context) => {
+      const late = firstLoad && performance.now() > LATE_MS;
       // Зі зменшеним рухом лишається тільки прозорість.
       const rise = context.conditions?.reduce ? 0 : RISE;
 
       const intro = root.querySelectorAll<HTMLElement>(INTRO);
-      if (intro.length > 0 && !(firstLoad && performance.now() > LATE_MS)) {
+      if (intro.length > 0 && !late) {
         gsap.fromTo(
           intro,
           {
@@ -62,8 +64,11 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
         root.querySelectorAll<HTMLElement>(REVEAL),
       ).filter((element) => {
         if (revealed.has(element)) return false;
+        // Картки сітки CSS ховає ще до першого кадру, тож їх можна програти й на екрані.
+        const preHidden = !late && element.matches("[data-reveal-group] > *");
         if (
           firstLoad &&
+          !preHidden &&
           element.getBoundingClientRect().top < window.innerHeight
         ) {
           revealed.add(element);
@@ -74,6 +79,13 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
       if (pending.length === 0) return;
 
       gsap.set(pending, { opacity: 0, y: rise });
+
+      // Тригер елемента: він сам або вся сітка, якщо він у data-reveal-group.
+      const groups = new Map<Element, HTMLElement[]>();
+      for (const element of pending) {
+        const key = element.closest("[data-reveal-group]") ?? element;
+        groups.set(key, [...(groups.get(key) ?? []), element]);
+      }
 
       const show = (elements: Element[]) => {
         const fresh = elements.filter((element) => !revealed.has(element));
@@ -100,11 +112,11 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
       // Тригери створюємо наступним кадром: після переходу Next спершу виставляє прокрутку.
       const frame = requestAnimationFrame(() => {
         context.add(() => {
-          ScrollTrigger.batch(pending, {
+          ScrollTrigger.batch(Array.from(groups.keys()), {
             start: "clamp(top 92%)",
             end: "max",
             onEnter: (elements, triggers) => {
-              show(elements);
+              show(elements.flatMap((element) => groups.get(element) ?? []));
               triggers.forEach((trigger) => trigger.kill());
             },
           });

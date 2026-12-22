@@ -38,7 +38,7 @@ export default async function WorkPage() {
           </div>
 
           {works.length > 0 ? (
-            <WorkGrid works={works} />
+            <WorkGrid works={works} group />
           ) : (
             <p className="text-lead text-ink-muted">
               Опубліковані кейси з’являться тут.

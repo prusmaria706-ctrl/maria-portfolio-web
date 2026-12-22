@@ -18,11 +18,21 @@ export function WorkCard({ work }: { work: WorkSummary }) {
 }
 
 /** Сітка карток: одна колонка на вузькому екрані, три від 1024 px. Картки з’являються по черзі. */
-export function WorkGrid({ works }: { works: WorkSummary[] }) {
+export function WorkGrid({
+  works,
+  group = false,
+}: {
+  works: WorkSummary[];
+  /** Один тригер на всю сітку замість появи кожної картки окремо. */
+  group?: boolean;
+}) {
   return (
-    <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul
+      data-reveal-group={group || undefined}
+      className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+    >
       {works.map((work) => (
-        <li key={work.slug} data-reveal>
+        <li key={work.slug} data-reveal={group ? undefined : true}>
           <WorkCard work={work} />
         </li>
       ))}

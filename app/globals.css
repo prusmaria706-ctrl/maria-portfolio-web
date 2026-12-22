@@ -97,13 +97,18 @@
    щойно задасть ті самі початкові стани. Без JavaScript нічого не ховається; якщо GSAP
    не запуститься, страховка покаже все за 3 секунди. */
 html[data-motion]
-  :is([data-intro]:not([data-intro="move"]), [data-intro-children] > *) {
+  :is(
+    [data-intro]:not([data-intro="move"]),
+    [data-intro-children] > *,
+    [data-reveal-group] > *
+  ) {
   opacity: 0;
   animation: motion-failsafe 0s linear 3s forwards;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html[data-motion] :is([data-intro], [data-intro-children] > *) {
+  html[data-motion]
+    :is([data-intro], [data-intro-children] > *, [data-reveal-group] > *) {
     transform: translateY(16px);
     animation: motion-failsafe 0s linear 3s forwards;
   }
@@ -118,7 +123,7 @@ html[data-motion]
 
 /* На друк усе видиме, навіть те, до чого ще не прокрутили. */
 @media print {
-  :is([data-reveal], [data-reveal-children] > *) {
+  :is([data-reveal], [data-reveal-children] > *, [data-reveal-group] > *) {
     opacity: 1 !important;
     transform: none !important;
   }
