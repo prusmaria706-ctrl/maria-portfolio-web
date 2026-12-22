@@ -6,7 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Розмітка: data-intro / data-intro-children (перший екран), data-intro="move" (лише зсув,
 // без прозорості: великі тексти й фото, за якими рахується LCP), data-reveal /
 // data-reveal-children (при прокрутці), data-reveal-group (діти з’являються разом,
-// черзі, щойно сітка входить в екран), data-no-reveal (пропустити дитину).
+// черзі, щойно сітка входить в екран), data-no-reveal (пропустити дитину),
+// data-line (декоративна лінія серед цілей: ще й розкривається по ширині).
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const INTRO = "[data-intro], [data-intro-children] > *";
@@ -19,6 +20,10 @@ const EASE = "power2.out";
 const RISE = 16;
 // Пізніше за це CSS-страховка ось-ось покаже (globals.css), тож вхід не програємо повторно.
 const LATE_MS = 2500;
+
+// Початкова ширина: лінії data-line розкриваються з нуля, решта цілей не змінюється.
+const lineScale = (_: number, element: HTMLElement) =>
+  element.hasAttribute("data-line") ? 0 : 1;
 
 // Уже показані елементи. Повернення на сторінку (Activity) їх повторно не ховає.
 const revealed = new WeakSet<Element>();
@@ -39,6 +44,8 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
       const late = firstLoad && performance.now() > LATE_MS;
       // Зі зменшеним рухом лишається тільки прозорість.
       const rise = context.conditions?.reduce ? 0 : RISE;
+      // Масштабу в зменшеному русі немає зовсім: властивість не задаємо.
+      const draw = !context.conditions?.reduce;
 
       const intro = root.querySelectorAll<HTMLElement>(INTRO);
       if (intro.length > 0 && !late) {
@@ -48,10 +55,12 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
             opacity: (_, element: HTMLElement) =>
               element.dataset.intro === "move" ? 1 : 0,
             y: rise,
+            ...(draw && { scaleX: lineScale }),
           },
           {
             opacity: 1,
             y: 0,
+            ...(draw && { scaleX: 1 }),
             duration: DURATION,
             stagger: STAGGER,
             ease: EASE,
@@ -78,7 +87,11 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
       });
       if (pending.length === 0) return;
 
-      gsap.set(pending, { opacity: 0, y: rise });
+      gsap.set(pending, {
+        opacity: 0,
+        y: rise,
+        ...(draw && { scaleX: lineScale }),
+      });
 
       // Тригер елемента: він сам або вся сітка, якщо він у data-reveal-group.
       const groups = new Map<Element, HTMLElement[]>();
@@ -101,6 +114,7 @@ export function setupMotion(root: HTMLElement, firstLoad: boolean) {
           gsap.to(visible, {
             opacity: 1,
             y: 0,
+            ...(draw && { scaleX: 1 }),
             duration: DURATION,
             stagger: STAGGER,
             ease: EASE,

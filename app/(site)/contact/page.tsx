@@ -60,11 +60,11 @@ function LinedHeading({
       {...{ [`data-${motion}-children`]: true }}
       className="flex items-center gap-3 md:gap-8"
     >
-      <span aria-hidden className="h-px min-w-3 flex-1 bg-accent" />
+      <span aria-hidden data-line className="h-px min-w-3 flex-1 origin-right bg-accent" />
       <Tag id={id} className={`text-center font-display italic ${size}`}>
         {children}
       </Tag>
-      <span aria-hidden className="h-px min-w-3 flex-1 bg-accent" />
+      <span aria-hidden data-line className="h-px min-w-3 flex-1 origin-left bg-accent" />
     </div>
   );
 }
