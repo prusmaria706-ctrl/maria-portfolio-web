@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { channels } from "@/app/channels";
 import { ContactForm } from "@/app/contact-form";
+import { PageMotion } from "@/app/motion/page-motion";
 import { CopyEmail } from "./copy-email";
 import { faq } from "./faq";
 import { pageMetadata } from "@/lib/seo";
@@ -44,15 +45,21 @@ function LinedHeading({
   as: Tag,
   id,
   size,
+  motion,
   children,
 }: {
   as: "h1" | "h2";
   id: string;
   size: string;
+  /** Вхід при відкритті сторінки чи поява при прокрутці. */
+  motion: "intro" | "reveal";
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center gap-3 md:gap-8">
+    <div
+      {...{ [`data-${motion}-children`]: true }}
+      className="flex items-center gap-3 md:gap-8"
+    >
       <span aria-hidden className="h-px min-w-3 flex-1 bg-accent" />
       <Tag id={id} className={`text-center font-display italic ${size}`}>
         {children}
@@ -76,10 +83,15 @@ export default function ContactPage() {
         className="bg-linear-to-b from-canvas to-surface py-section"
       >
         <div className={`${container} flex flex-col gap-8`}>
-          <LinedHeading as="h1" id="contact-title" size="text-title md:text-display">
+          <LinedHeading
+            as="h1"
+            id="contact-title"
+            size="text-title md:text-display"
+            motion="intro"
+          >
             Контакти
           </LinedHeading>
-          <div className="flex flex-col gap-3 text-center">
+          <div data-intro-children className="flex flex-col gap-3 text-center">
             <p className="mx-auto max-w-xl text-body md:text-lead">
               Розкажіть про свій проєкт або поставте запитання
             </p>
@@ -87,7 +99,7 @@ export default function ContactPage() {
               Зазвичай відповідаю протягом 1–2 робочих днів.
             </p>
           </div>
-          <div className={`${column} flex flex-col gap-3`}>
+          <div data-intro-children className={`${column} flex flex-col gap-3`}>
             {email && (
               <>
                 <a
@@ -131,7 +143,12 @@ export default function ContactPage() {
         className="py-section"
       >
         <div className={`${container} flex flex-col gap-8`}>
-          <LinedHeading as="h2" id="contact-form-title" size="text-lead md:text-heading">
+          <LinedHeading
+            as="h2"
+            id="contact-form-title"
+            size="text-lead md:text-heading"
+            motion="reveal"
+          >
             Або напишіть тут
           </LinedHeading>
           <div className={column}>
@@ -146,10 +163,17 @@ export default function ContactPage() {
         className="pb-section"
       >
         <div className={`${container} flex flex-col gap-8`}>
-          <LinedHeading as="h2" id="contact-faq-title" size="text-lead md:text-heading">
+          <LinedHeading
+            as="h2"
+            id="contact-faq-title"
+            size="text-lead md:text-heading"
+            motion="reveal"
+          >
             Часті запитання
           </LinedHeading>
-          <div className="mx-auto w-full max-w-4xl divide-y divide-accent border-y border-accent">
+          <div
+            data-reveal-children
+            className="mx-auto w-full max-w-4xl divide-y divide-accent border-y border-accent">
             {faq.map((item) => (
               <details key={item.question} className="group">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
@@ -177,6 +201,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <PageMotion />
     </main>
   );
 }

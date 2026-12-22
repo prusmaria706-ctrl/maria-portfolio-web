@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { channels } from "@/app/channels";
 import { manrope, playfair } from "@/app/fonts";
 import { SiteHeader } from "@/app/site-header";
+import { SiteMotion } from "@/app/motion/site-motion";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import "@/app/globals.css";
 
@@ -23,13 +24,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="uk"
       data-scroll-behavior="smooth"
+      // data-motion додає скрипт нижче ще до гідратації.
+      suppressHydrationWarning
       className={`${playfair.variable} ${manrope.variable} h-full antialiased`}
     >
+      {/* До першого кадру: дозволяє CSS сховати елементи входу. Без JavaScript нічого не ховається. */}
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.setAttribute("data-motion","pending")`,
+          }}
+        />
+      </head>
       {/* На головній body стає сіткою: шапка лежить у першому рядку поверх фону першого екрана. На інших сторінках це звичайний стовпчик. */}
       <body className="min-h-full flex flex-col bg-canvas font-body text-body text-ink has-[#hero]:grid has-[#hero]:grid-cols-1 has-[#hero]:grid-rows-[auto_1fr]">
         <SiteHeader />
         {children}
         <Footer channels={channels} />
+        <SiteMotion />
       </body>
     </html>
   );

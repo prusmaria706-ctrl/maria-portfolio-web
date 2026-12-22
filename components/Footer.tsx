@@ -41,11 +41,8 @@ export function Footer({ channels = [] }: FooterProps) {
     <footer id="footer" className="bg-surface py-6 font-body text-ink">
       <div className="mx-auto flex max-w-content flex-col gap-6 px-8">
         {/* Верхній рядок так само, як у шапці: ім’я, меню по центру, кнопка праворуч. */}
-        <div
-          className="reveal flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between"
-          style={{ "--i": 0 } as React.CSSProperties}
-        >
-          <div className="flex flex-col gap-2 lg:flex-1">
+        <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div data-reveal-children className="flex flex-col gap-2 lg:flex-1">
             <p className="font-display text-logo">Марія Прус</p>
             <p className="text-caption uppercase text-ink-muted">
               UX/UI дизайнерка
@@ -53,7 +50,7 @@ export function Footer({ channels = [] }: FooterProps) {
           </div>
 
           <nav aria-label="Навігація внизу сторінки">
-            <ul className="flex flex-wrap gap-x-6 gap-y-3">
+            <ul data-reveal-children className="flex flex-wrap gap-x-6 gap-y-3">
               {navigationItems.map((item) => (
                 <li key={item.id}>
                   <Link href={item.href} className={`${link} inline-block`}>
@@ -64,24 +61,20 @@ export function Footer({ channels = [] }: FooterProps) {
             </ul>
           </nav>
 
-          <div className="lg:flex lg:flex-1 lg:justify-end">
+          <div data-reveal className="lg:flex lg:flex-1 lg:justify-end">
             <LinkButton href="/contact">Написати</LinkButton>
           </div>
         </div>
 
         {/* Тонка декоративна лінія. */}
-        <div
-          aria-hidden
-          className="reveal h-px bg-accent"
-          style={{ "--i": 1 } as React.CSSProperties}
-        />
+        <div aria-hidden data-reveal className="h-px bg-accent" />
 
-        <div
-          className="reveal flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
-          style={{ "--i": 2 } as React.CSSProperties}
-        >
-          <p className="text-caption text-ink-muted">© 2026 Марія Прус</p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <p data-reveal className="text-caption text-ink-muted">© 2026 Марія Прус</p>
+          <ul
+            data-reveal-children
+            className="flex flex-wrap items-center gap-x-6 gap-y-3"
+          >
             {channels.map((channel) => (
               <li key={channel.label}>
                 <a

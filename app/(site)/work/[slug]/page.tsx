@@ -4,6 +4,7 @@ import Link from "next/link";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { PreviewBanner } from "@/app/preview-banner";
+import { PageMotion } from "@/app/motion/page-motion";
 import { WorkGrid } from "@/app/work-card";
 import { LinkButton } from "@/components/LinkButton";
 import { canPreviewDrafts } from "@/lib/preview-auth";
@@ -83,24 +84,32 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         <header className="bg-linear-to-b from-canvas to-surface py-section">
           <div className="mx-auto flex max-w-content flex-col gap-8 px-8">
             <Link
+              data-intro
               href="/work"
               className="w-fit rounded-control text-body underline hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
             >
               ← Усі роботи
             </Link>
             <div className="flex flex-col gap-6 md:max-w-2/3">
-              <p className="text-caption uppercase text-ink-muted">
+              <p data-intro className="text-caption uppercase text-ink-muted">
                 {summary.role} · {summary.year}
               </p>
               <h1
+                data-intro="move"
                 id="case-title"
                 className="font-display text-title italic md:text-display"
               >
                 {summary.title}
               </h1>
-              <p className="text-body md:text-lead">{summary.summary}</p>
+              <p data-intro="move" className="text-body md:text-lead">
+                {summary.summary}
+              </p>
               {summary.tags.length > 0 && (
-                <ul aria-label="Теги" className="flex flex-wrap gap-2">
+                <ul
+                  data-intro-children
+                  aria-label="Теги"
+                  className="flex flex-wrap gap-2"
+                >
                   {summary.tags.map((tag) => (
                     <li
                       key={tag}
@@ -114,6 +123,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             </div>
             {/* Обкладинка показується повністю у своїй пропорції 4:3, без обрізання. */}
             <Image
+              data-intro="move"
               src={summary.cover}
               alt={summary.coverAlt}
               {...coverSize}
@@ -128,7 +138,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           <div className="flex max-w-3xl flex-col gap-8">
             <CaseBody source={work.source} />
             {work.figmaUrl && (
-              <div>
+              <div data-reveal>
                 <LinkButton
                   href={work.figmaUrl}
                   target="_blank"
@@ -149,13 +159,14 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         >
           <div className="mx-auto flex max-w-content flex-col gap-8 px-8">
             <h2
+              data-reveal
               id="other-work-title"
               className="font-display text-lead italic md:text-heading"
             >
               Інші роботи
             </h2>
             <WorkGrid works={others} />
-            <div>
+            <div data-reveal>
               <LinkButton href="/work" variant="secondary">
                 Усі роботи
               </LinkButton>
@@ -163,6 +174,8 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
           </div>
         </section>
       )}
+
+      <PageMotion />
     </main>
   );
 }

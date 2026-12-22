@@ -21,12 +21,8 @@ export function WorkCard({ work }: { work: WorkSummary }) {
 export function WorkGrid({ works }: { works: WorkSummary[] }) {
   return (
     <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {works.map((work, index) => (
-        <li
-          key={work.slug}
-          className="reveal"
-          style={{ "--i": index % 3 } as React.CSSProperties}
-        >
+      {works.map((work) => (
+        <li key={work.slug} data-reveal>
           <WorkCard work={work} />
         </li>
       ))}

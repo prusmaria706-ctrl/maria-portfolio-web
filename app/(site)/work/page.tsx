@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { WorkGrid } from "@/app/work-card";
+import { PageMotion } from "@/app/motion/page-motion";
 import { getPublishedWorks } from "@/lib/work";
 
 export const metadata: Metadata = pageMetadata({
@@ -22,7 +23,7 @@ export default async function WorkPage() {
         className="bg-linear-to-b from-canvas to-surface py-section"
       >
         <div className="mx-auto flex max-w-content flex-col gap-8 px-8">
-          <div className="flex flex-col gap-6 md:max-w-2/3">
+          <div data-intro-children className="flex flex-col gap-6 md:max-w-2/3">
             <p className="text-caption uppercase text-ink-muted">Портфоліо</p>
             <h1
               id="work-title"
@@ -45,6 +46,8 @@ export default async function WorkPage() {
           )}
         </div>
       </section>
+
+      <PageMotion />
     </main>
   );
 }

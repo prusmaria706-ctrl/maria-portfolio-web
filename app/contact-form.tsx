@@ -157,6 +157,7 @@ export function ContactForm() {
   return (
     <form
       noValidate
+      data-reveal-children
       onSubmit={handleSubmit}
       className="flex flex-col gap-6 font-body"
       aria-describedby="contact-note"
@@ -238,6 +239,7 @@ export function ContactForm() {
       {/* Пастка для ботів: поза екраном, а не display:none; людина її не бачить і не фокусує. */}
       <div
         aria-hidden="true"
+        data-no-reveal
         className="absolute left-[-9999px] h-px w-px overflow-hidden"
       >
         <label>

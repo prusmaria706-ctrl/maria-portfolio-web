@@ -12,8 +12,8 @@ export function ContactsSection() {
     >
       <div className="mx-auto grid max-w-content gap-8 px-8 lg:grid-cols-2">
         <div
-          className="reveal flex flex-col gap-6 md:max-w-2/3 lg:max-w-none"
-          style={{ "--i": 0 } as React.CSSProperties}
+          data-reveal-children
+          className="flex flex-col gap-6 md:max-w-2/3 lg:max-w-none"
         >
           <h2
             id="contacts-title"
@@ -32,11 +32,10 @@ export function ContactsSection() {
 
         <div
           id="contact-form"
-          className="reveal flex flex-col gap-6 md:max-w-2/3 lg:max-w-none"
-          style={{ "--i": 1 } as React.CSSProperties}
+          className="flex flex-col gap-6 md:max-w-2/3 lg:max-w-none"
         >
           <ContactForm />
-          <p className="text-body text-ink-muted">
+          <p data-reveal className="text-body text-ink-muted">
             Інші способи зв’язку — на сторінці «
             <Link
               href="/contact"

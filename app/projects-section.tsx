@@ -15,7 +15,7 @@ export async function ProjectsSection() {
       className="py-section"
     >
       <div className="mx-auto flex max-w-content flex-col gap-8 px-8">
-        <div className="reveal flex flex-col gap-6 md:max-w-2/3">
+        <div data-reveal-children className="flex flex-col gap-6 md:max-w-2/3">
           <h2
             id="projects-title"
             className="font-display text-lead italic md:text-heading"
@@ -29,12 +29,8 @@ export async function ProjectsSection() {
         </div>
 
         <ul className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <li
-              key={project.title}
-              className="reveal"
-              style={{ "--i": index } as React.CSSProperties}
-            >
+          {projects.map((project) => (
+            <li key={project.title} data-reveal>
               <ProjectCard
                 title={project.title}
                 meta={project.meta}
@@ -51,7 +47,8 @@ export async function ProjectsSection() {
         {works.length > 0 && (
           <div className="flex flex-col gap-6">
             <h3
-              className="reveal font-display text-lead italic"
+              data-reveal
+              className="font-display text-lead italic"
               id="projects-cases-title"
             >
               Кейси на сайті
@@ -60,7 +57,7 @@ export async function ProjectsSection() {
           </div>
         )}
 
-        <div className="reveal">
+        <div data-reveal>
           <LinkButton href="/work" variant="secondary">
             Усі роботи
           </LinkButton>

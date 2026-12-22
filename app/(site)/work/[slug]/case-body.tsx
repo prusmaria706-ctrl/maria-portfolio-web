@@ -31,11 +31,13 @@ const config: Config = {
         const hasImage = children.some(
           (child) => Markdoc.Tag.isTag(child) && child.name === "CaseImage",
         );
-        return new Markdoc.Tag(
-          hasImage ? "CaseDocument" : "CaseParagraph",
-          {},
-          children,
-        );
+        return hasImage
+          ? new Markdoc.Tag(
+              "div",
+              { className: "flex flex-col gap-6" },
+              children,
+            )
+          : new Markdoc.Tag("CaseParagraph", {}, children);
       },
     },
     list: { ...Markdoc.nodes.list, render: "CaseList" },
@@ -54,7 +56,11 @@ const config: Config = {
 };
 
 function CaseDocument({ children }: { children?: React.ReactNode }) {
-  return <div className="flex flex-col gap-6">{children}</div>;
+  return (
+    <div data-reveal-children className="flex flex-col gap-6">
+      {children}
+    </div>
+  );
 }
 
 function CaseHeading({

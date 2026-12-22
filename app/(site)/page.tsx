@@ -6,6 +6,7 @@ import lineAccent from "@/assets/line-accent.svg";
 import lineInk from "@/assets/line-ink.svg";
 import star from "@/assets/star.svg";
 import { LinkButton } from "@/components/LinkButton";
+import { PageMotion } from "@/app/motion/page-motion";
 import { AboutSection } from "@/app/about-section";
 import { ContactsSection } from "@/app/contacts-section";
 import { ProjectsSection } from "@/app/projects-section";
@@ -38,25 +39,28 @@ export default function Home() {
 
         <section id="hero" className="row-start-2 flex flex-col">
           <div className="flex flex-1 flex-col items-start justify-center gap-6 p-8 lg:w-3/5">
-            <p className="flex items-center gap-8 text-caption uppercase">
+            <p
+              data-intro
+              className="flex items-center gap-8 text-caption uppercase"
+            >
               <Image src={lineAccent} alt="" />
               UX/UI дизайнерка
             </p>
             <h1 className="flex flex-col gap-4 font-display">
-              <span className="text-title xl:text-display">
+              <span data-intro="move" className="text-title xl:text-display">
                 Дизайн, що відчуває.
               </span>
-              <span className="text-lead italic md:text-heading">
+              <span data-intro="move" className="text-lead italic md:text-heading">
                 Інтерфейси, що працюють.
               </span>
             </h1>
-            <p className="text-body md:text-lead">
+            <p data-intro="move" className="text-body md:text-lead">
               Створюю зрозумілі та естетичні лендинги{" "}
               <br className="hidden xl:block" />й вебсайти для малого бізнесу,
               які допомагають <br className="hidden xl:block" />
               залучати клієнтів і розвивати бренд.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div data-intro-children className="flex flex-wrap gap-4">
               <LinkButton href="/#projects">Переглянути проєкти</LinkButton>
               <LinkButton href="/#contacts" variant="secondary">
                 Обговорити проєкт
@@ -66,7 +70,9 @@ export default function Home() {
 
           {/* До 1024 px підпис лежить на нижній частині фото, тому він світлий. */}
           <div className="grid lg:contents">
-            <div className="relative -z-20 col-start-1 row-start-1 aspect-portrait w-full lg:absolute lg:inset-y-0 lg:right-8 lg:aspect-auto lg:w-1/2">
+            <div
+              data-intro="move"
+              className="relative -z-20 col-start-1 row-start-1 aspect-portrait w-full lg:absolute lg:inset-y-0 lg:right-8 lg:aspect-auto lg:w-1/2">
               <Image
                 src={portrait}
                 alt="Марія Прус"
@@ -78,11 +84,14 @@ export default function Home() {
             </div>
 
             <div className="col-start-1 row-start-1 flex flex-col items-start self-end p-8 text-line lg:text-ink">
-              <div className="flex flex-col items-start gap-2 invert lg:invert-0">
+              <div
+                data-intro
+                className="flex flex-col items-start gap-2 invert lg:invert-0"
+              >
                 <Image src={star} alt="" />
                 <Image src={lineInk} alt="" />
               </div>
-              <p className="mt-2 text-caption uppercase">
+              <p data-intro className="mt-2 text-caption uppercase">
                 Естетика. Логіка.
                 <br />
                 Турбота про користувача.
@@ -97,6 +106,8 @@ export default function Home() {
       <ProjectsSection />
 
       <ContactsSection />
+
+      <PageMotion />
     </main>
   );
 }

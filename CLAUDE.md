@@ -95,6 +95,7 @@
 - `prefers-reduced-motion: reduce`: дозволені лише зміни прозорості (fade і crossfade). Жодних `transform`, `scale`, зсувів і `reveal`.
 - Контент не ховай без JavaScript: серверна розмітка й CSS показують усе одразу. Початковий прихований стан задає лише скрипт, що його ж і покаже.
 - Адмінка `/keystatic` без руху: GSAP підключай тільки в `app/(site)`.
+- Рух живе в `app/motion`. Нову сторінку чи секцію розмічай атрибутами (`data-intro`, `data-reveal`, `data-reveal-children`) і став `<PageMotion />` останнім у `<main>`. CSS-анімацій появи не додавай.
 
 ## Посилання
 
